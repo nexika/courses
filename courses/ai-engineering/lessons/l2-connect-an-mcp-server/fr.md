@@ -140,7 +140,7 @@ aident.
   comptent[^cc-trust]. Lisez donc le `.mcp.json` et le `.claude/settings.json` d'un projet cloné avant de lui
   faire confiance. Mais dans les exécutions `claude -p` (Claude Code lancé par un script, sans
   personne pour répondre), les sessions Agent SDK (des programmes construits sur l'Agent SDK d'Anthropic, abordé dans un niveau
-  ultérieur de ce cours) et les sessions cloud (Claude Code sur une machine distante), Claude Code charge les serveurs du projet sans
+  ultérieur de ce cours) et les sessions cloud (Claude Code sur une machine distante) hors des fils d'un projet, Claude Code charge les serveurs du projet sans
   demander[^cc-noprompt] : lisez le `.mcp.json` d'un projet avant d'y lancer Claude Code sans
   surveillance.
 
@@ -266,7 +266,7 @@ files server », Claude peut lire le fichier avec ses propres outils. Quand vous
   pas modifier les données[^cc-readonly]. Refusez les outils dont vous ne voulez pas avec des
   règles de permission[^perm-mcp].
 - **« Claude Code demande toujours avant de charger les serveurs d'un projet. »** Pas dans les exécutions
-  `claude -p`, les sessions Agent SDK ni les sessions cloud[^cc-noprompt], ni une fois que vous faites confiance
+  `claude -p`, les sessions Agent SDK ni les sessions cloud hors des fils d'un projet[^cc-noprompt], ni une fois que vous faites confiance
   à un dossier dont les réglages commités les approuvent[^cc-trust].
 
 ## Votre exercice

@@ -62,7 +62,7 @@ text[^hc-order].
 
 **The tool loop** repeats this. While the stop reason is `tool_use`, run the tools and continue the
 conversation. Any other stop reason ends the loop: Claude has answered, or stopped for a reason your code
-must handle[^hw-loop]. Each round costs another request, and every request sends the whole history again[^stateless], so put a
+must handle[^hw-loop]. Each round costs another request, and by default every request sends the whole history again[^stateless], so put a
 limit on the number of rounds.
 
 Tools cost tokens. The tool definitions count as input tokens[^ov-price], and the API adds a system prompt
@@ -158,7 +158,7 @@ print("stop_reason:", response.stop_reason)
 print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
-The SDK can also run this loop for you, with its Tool Runner[^hc-runner]. Write the loop by hand first, so
+The SDK can also run this loop for you, with its tool runner[^hc-runner]. Write the loop by hand first, so
 you know what it does.
 
 ## Common mistakes
@@ -168,7 +168,7 @@ you know what it does.
 - **A one-line description.** The description is the main thing Claude has to choose a tool and fill its
   input[^dt-desc]. Say what it does, when to use it, and what it does not return.
 - **Forgetting the `assistant` turn.** The next request must hold Claude's reply, with its `tool_use`
-  blocks, before your results. The API is stateless: it does not remember the call[^stateless].
+  blocks, before your results. By default the API is stateless: it does not remember the call[^stateless].
 - **Text before the results.** In the results turn, `tool_result` blocks come first. Text before them
   makes the request fail with an error[^hc-400].
 - **Answering only the first call.** A reply can hold several `tool_use` blocks[^hc-block]. Send a result

@@ -19,11 +19,11 @@ outil avec une entrée qui ne convient pas. Votre code a trois mauvaises options
 - **Inventer un résultat,** comme un statut par défaut. Claude ne voit que le résultat renvoyé, pas la
   façon dont vous l'avez obtenu[^hw-sees] : il ne peut pas distinguer un résultat inventé d'un vrai.
 - **Signaler l'échec.** Envoyez un `tool_result` dont le `content` dit ce qui s'est passé, avec
-  `"is_error": true`[^hc-exec]. Claude intègre alors l'erreur dans sa réponse, par exemple en disant à
-  l'utilisateur que le service n'est pas disponible[^hc-exec-claude].
+  `"is_error": true`[^hc-exec]. Claude peut alors rappeler l'outil ou dire à l'utilisateur ce qui s'est passé,
+  par exemple que le service n'est pas disponible[^hc-exec-claude].
 
-`is_error` est un champ facultatif du bloc `tool_result` : mettez-le à `true` quand l'exécution de l'outil
-s'est terminée par une erreur[^hc-is-error]. Voici une recherche qui a échoué :
+`is_error` est un champ facultatif du bloc `tool_result` : mettez-le à `true` quand l'outil a échoué ou
+que l'appel était invalide[^hc-is-error]. Voici une recherche qui a échoué :
 
 ```json
 {
@@ -52,9 +52,9 @@ Les échecs sont de deux sortes :
   Signalez ce qui s'est passé.
 - **L'appel de Claude était faux :** un champ obligatoire manque, un champ a le mauvais type, un champ n'est
   pas permis, ou le nom de l'outil n'existe pas. Vérifiez l'entrée avec l'`input_schema` de l'outil avant d'exécuter quoi que ce
-  soit, et signalez les problèmes. Claude réessaiera alors l'outil en complétant l'information
-  manquante[^hc-invalid] : si une demande d'outil est invalide ou incomplète, Claude réessaie de 2 à 3 fois
-  avec des corrections avant de s'excuser auprès de l'utilisateur[^hc-retries]. Pendant le développement,
+  soit, et signalez les problèmes. Claude peut alors rappeler l'outil en complétant l'information
+  manquante[^hc-invalid]. Il peut le rappeler avec un nouveau bloc `tool_use` : limitez donc le nombre
+  de nouvelles tentatives que votre boucle autorise[^hc-retries]. Pendant le développement,
   un appel faux signifie le plus souvent que la `description` de l'outil manque de détails[^hc-desc]. S'il
   vous faut des entrées toujours conformes au schéma, l'API propose l'utilisation stricte des outils
   (*strict tool use*), avec `strict: true` dans la définition de l'outil[^hc-strict]. Même alors, l'outil

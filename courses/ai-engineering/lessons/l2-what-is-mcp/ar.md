@@ -75,7 +75,7 @@
 ]}}
 ```
 
-للأداة اسم `name` ووصف `description` و`inputSchema`، وهو مخطط JSON Schema لمُدخلاتها[^spec-tool]. إنها
+للأداة اسم `name` و`inputSchema`، وهو مخطط JSON Schema لمُدخلاتها، ويمكن أن يكون لها أيضًا وصف `description`[^spec-tool]. إنها
 تشبه تعريفات الأدوات التي كتبتها، مع فرق واحد في التهجئة: تسمّي Claude API المخطط
 `input_schema`[^dt-fields]. ولتشغيل الأداة، يرسل العميل `tools/call` مع اسم الأداة `name` ومعاملاتها
 `arguments`[^spec-call]. وتحمل النتيجة قائمة `content` قد تجمع عدة عناصر من أنواع
@@ -171,7 +171,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.

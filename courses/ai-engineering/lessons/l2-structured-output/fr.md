@@ -177,7 +177,8 @@ transformer en valeurs Python.
   raisonnement pas à pas peut provoquer un refus. Demandez plutôt une courte explication[^so-reasoning].
 - **Réessayer sans limite.** Chaque tentative coûte des tokens. Arrêtez-vous après quelques essais, et ne
   renvoyez pas telle quelle une requête refusée : la solution documentée est un autre
-  modèle[^refusal-fallback].
+  modèle[^refusal-fallback], sauf pour un refus `reasoning_extraction` (celui que provoque un champ de
+  raisonnement) : modifiez alors le prompt[^refusal-reasoning].
 
 ## Votre exercice
 
@@ -246,3 +247,4 @@ Répondez au quiz de cette leçon. Si une question vous résiste, relisez la lis
 [^so-raw]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
 [^py-bool]: Built-in Types (Python documentation), <https://docs.python.org/3/library/stdtypes.html>
 [^so-reasoning]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
+[^refusal-reasoning]: Stop reasons and fallback, <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons>

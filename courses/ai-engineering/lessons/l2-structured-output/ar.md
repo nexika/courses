@@ -164,7 +164,8 @@ for path in sorted(folder.glob("sample_*.json")):
 - **طلب تفكير Claude في حقل.** الحقل الذي يطلب تفكير النموذج أو استدلاله خطوة بخطوة قد يسبّب رفضًا.
   اطلب شرحًا قصيرًا بدلًا من ذلك[^so-reasoning].
 - **إعادة المحاولة بلا حد.** كل محاولة تكلّف رموزًا. توقف بعد بضع محاولات، ولا تُعِد إرسال طلب مرفوض
-  كما هو: فالحل الموثّق نموذج آخر[^refusal-fallback].
+  كما هو: فالحل الموثّق نموذج آخر[^refusal-fallback]، إلا في رفض `reasoning_extraction` (وهو ما يسبّبه
+  حقل يطلب الاستدلال): عندها غيّر نص الطلب بدلًا من ذلك[^refusal-reasoning].
 
 ## تمرينك
 
@@ -229,3 +230,4 @@ python3 -m unittest discover -s ../tests
 [^so-raw]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
 [^py-bool]: Built-in Types (Python documentation), <https://docs.python.org/3/library/stdtypes.html>
 [^so-reasoning]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
+[^refusal-reasoning]: Stop reasons and fallback, <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons>

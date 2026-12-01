@@ -169,7 +169,9 @@ the text into Python values.
 - **Asking for Claude's reasoning in a field.** A field that asks for the model's thinking or
   step-by-step reasoning may cause a refusal. Ask for a short explanation instead[^so-reasoning].
 - **Retrying without a limit.** Every attempt costs tokens. Stop after a few, and do not send a refused
-  request again unchanged: the documented fix is another model[^refusal-fallback].
+  request again unchanged: the documented fix is another model[^refusal-fallback], except for a
+  `reasoning_extraction` refusal (the kind a reasoning field causes): change the prompt
+  instead[^refusal-reasoning].
 
 ## Your exercise
 
@@ -235,3 +237,4 @@ refusal, cut-off reply, enum case, and rules the API does not check.
 [^so-raw]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
 [^py-bool]: Built-in Types (Python documentation), <https://docs.python.org/3/library/stdtypes.html>
 [^so-reasoning]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
+[^refusal-reasoning]: Stop reasons and fallback, <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons>

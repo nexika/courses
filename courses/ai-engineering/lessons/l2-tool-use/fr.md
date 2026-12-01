@@ -65,7 +65,7 @@ blocs `tool_result` viennent en premier, avant tout texte[^hc-order].
 
 **La boucle d'outils** répète cet échange. Tant que la raison d'arrêt est `tool_use`, exécutez les outils
 et poursuivez la conversation. Toute autre raison d'arrêt termine la boucle : Claude a répondu, ou s'est
-arrêté pour une raison que votre code doit traiter[^hw-loop]. Chaque cycle coûte une nouvelle requête, et chaque
+arrêté pour une raison que votre code doit traiter[^hw-loop]. Chaque cycle coûte une nouvelle requête, et par défaut chaque
 requête renvoie tout l'historique[^stateless] : limitez donc le nombre de cycles.
 
 Les outils coûtent des tokens. Les définitions d'outils comptent comme tokens d'entrée[^ov-price], et
@@ -163,7 +163,7 @@ print("stop_reason:", response.stop_reason)
 print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
-Le SDK peut aussi faire tourner cette boucle pour vous, avec son Tool Runner[^hc-runner]. Écrivez d'abord
+Le SDK peut aussi faire tourner cette boucle pour vous, avec son tool runner[^hc-runner]. Écrivez d'abord
 la boucle à la main, pour savoir ce qu'elle fait.
 
 ## Erreurs fréquentes
@@ -173,7 +173,7 @@ la boucle à la main, pour savoir ce qu'elle fait.
 - **Une description d'une ligne.** La description est le principal appui de Claude pour choisir un outil
   et remplir son entrée[^dt-desc]. Dites ce que fait l'outil, quand l'utiliser, et ce qu'il ne renvoie pas.
 - **Oublier le tour `assistant`.** La requête suivante doit contenir la réponse de Claude, avec ses blocs
-  `tool_use`, avant vos résultats. L'API est sans état : elle ne se souvient pas de l'appel[^stateless].
+  `tool_use`, avant vos résultats. Par défaut, l'API est sans état : elle ne se souvient pas de l'appel[^stateless].
 - **Du texte avant les résultats.** Dans le tour des résultats, les blocs `tool_result` viennent en
   premier. Du texte avant eux fait échouer la requête avec une erreur[^hc-400].
 - **Ne répondre qu'au premier appel.** Une réponse peut contenir plusieurs blocs `tool_use`[^hc-block].

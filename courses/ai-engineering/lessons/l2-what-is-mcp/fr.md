@@ -83,7 +83,7 @@ Ici, le client demande ses outils au serveur d'une boutique, et le serveur répo
 ]}}
 ```
 
-Un outil a un `name`, une `description` et un `inputSchema`, un JSON Schema pour son entrée[^spec-tool]. Il
+Un outil a un `name` et un `inputSchema`, un JSON Schema pour son entrée, et peut aussi avoir une `description`[^spec-tool]. Il
 ressemble aux définitions d'outils que vous avez écrites, à une orthographe près : l'API Claude appelle le
 schéma `input_schema`[^dt-fields]. Pour exécuter l'outil, le client envoie `tools/call` avec le nom de
 l'outil `name` et ses `arguments`[^spec-call]. Le résultat contient une liste `content`, qui peut mêler
@@ -185,7 +185,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.

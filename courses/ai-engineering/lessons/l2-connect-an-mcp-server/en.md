@@ -133,7 +133,7 @@ Four questions help.
   a cloned project's `.mcp.json` and `.claude/settings.json` before you trust it. But in
   `claude -p` runs (Claude Code started from a script, with no one to answer a prompt), Agent SDK sessions
   (programs built on Anthropic's Agent SDK, a later level of this course) and cloud sessions (Claude Code
-  running on a remote machine), Claude Code loads the project's servers without asking[^cc-noprompt]:
+  running on a remote machine) outside a project's threads, Claude Code loads the project's servers without asking[^cc-noprompt]:
   read a project's `.mcp.json` before you run Claude Code on it unattended.
 
 **Using a server's tools**
@@ -254,7 +254,7 @@ read the file with its own tools instead. When you are done, remove the server w
 - **Giving a server more than it needs.** One folder, a read-only user, only the tools you
   use. A read-only database user, for example, cannot change data[^cc-readonly]. Deny the tools you do not want with permission rules[^perm-mcp].
 - **"Claude Code always asks before loading a project's servers."** Not in `claude -p` runs, Agent SDK
-  sessions or cloud sessions[^cc-noprompt], and not once you trust a folder whose committed settings approve
+  sessions or cloud sessions outside a project's threads[^cc-noprompt], and not once you trust a folder whose committed settings approve
   them[^cc-trust].
 
 ## Your exercise

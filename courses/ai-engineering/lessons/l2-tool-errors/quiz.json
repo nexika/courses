@@ -33,9 +33,9 @@
    ],
    "answer": 0,
    "explain": {
-    "en": "Report the failure in the tool_result with is_error set to true. Claude then works the error into its answer. A made-up status looks like real data, and a call left without a result breaks the next request.",
-    "ar": "أبلغ عن الفشل في كتلة tool_result مع ضبط is_error على true، فيدمج Claude الخطأ في إجابته. أما الحالة المختلَقة فتبدو بيانات حقيقية، والاستدعاء الذي يبقى بلا نتيجة يُفشل الطلب التالي.",
-    "fr": "Signalez l'échec dans le tool_result avec is_error à true. Claude intègre alors l'erreur dans sa réponse. Un statut inventé ressemble à une vraie donnée, et un appel laissé sans résultat fait échouer la requête suivante."
+    "en": "Report the failure in the tool_result with is_error set to true. Claude can then call the tool again or tell the user what happened. A made-up status looks like real data, and a call left without a result breaks the next request.",
+    "ar": "أبلغ عن الفشل في كتلة tool_result مع ضبط is_error على true، فيمكن لـ Claude أن يستدعي الأداة مرة أخرى أو أن يخبر المستخدم بما حدث. أما الحالة المختلَقة فتبدو بيانات حقيقية، والاستدعاء الذي يبقى بلا نتيجة يُفشل الطلب التالي.",
+    "fr": "Signalez l'échec dans le tool_result avec is_error à true. Claude peut alors rappeler l'outil ou dire à l'utilisateur ce qui s'est passé. Un statut inventé ressemble à une vraie donnée, et un appel laissé sans résultat fait échouer la requête suivante."
    }
   },
   {
@@ -107,9 +107,9 @@
    ],
    "answer": 2,
    "explain": {
-    "en": "Check the input before running the tool. Report what is wrong in a tool_result with is_error: Claude will try the tool again with the missing information filled in.",
-    "ar": "افحص المُدخلات قبل تشغيل الأداة. وأبلغ عن الخطأ في كتلة tool_result مع is_error: فسيعيد Claude محاولة استخدام الأداة بعد أن يملأ المعلومة الناقصة.",
-    "fr": "Vérifiez l'entrée avant d'exécuter l'outil. Signalez le problème dans un tool_result avec is_error : Claude réessaiera l'outil en complétant l'information manquante."
+    "en": "Check the input before running the tool. Report what is wrong in a tool_result with is_error: Claude can then call the tool again with the missing information filled in.",
+    "ar": "افحص المُدخلات قبل تشغيل الأداة. وأبلغ عن الخطأ في كتلة tool_result مع is_error: فيمكن لـ Claude أن يستدعي الأداة مرة أخرى بعد أن يملأ المعلومة الناقصة.",
+    "fr": "Vérifiez l'entrée avant d'exécuter l'outil. Signalez le problème dans un tool_result avec is_error : Claude peut alors rappeler l'outil en complétant l'information manquante."
    }
   },
   {

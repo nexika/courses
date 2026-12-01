@@ -18,11 +18,11 @@ does not fit. Your code has three bad choices and one good one.
 - **Make up a result,** such as a default status. Claude sees only the result you return, not how you
   got it[^hw-sees], so it cannot tell a made-up result from a real one.
 - **Report the failure.** Send a `tool_result` whose `content` says what went wrong, with `"is_error":
-  true`[^hc-exec]. Claude then works the error into its answer, for example by telling the user that the
+  true`[^hc-exec]. Claude can then call the tool again or tell the user what happened, for example that the
   service is not available[^hc-exec-claude].
 
-`is_error` is an optional field of the `tool_result` block: set it to `true` when running the tool ended
-in an error[^hc-is-error]. Here is a failed lookup:
+`is_error` is an optional field of the `tool_result` block: set it to `true` when the tool failed or the
+call was invalid[^hc-is-error]. Here is a failed lookup:
 
 ```json
 {
@@ -49,9 +49,9 @@ Failures come in two kinds:
 - **The tool ran and failed:** the order does not exist, or the service timed out. Report what happened.
 - **Claude's call was wrong:** a required field is missing, a field has the wrong type, a field is not
   allowed, or the tool name does not exist. Check the input against the tool's `input_schema` before you run anything, and report
-  the problems. Claude will then try the tool again with the missing information filled in[^hc-invalid]:
-  if a call is invalid or misses parameters, Claude retries 2 to 3 times with corrections before it
-  apologizes to the user[^hc-retries]. During development, a wrong call usually means the tool's
+  the problems. Claude can then call the tool again with the missing information filled in[^hc-invalid].
+  It might call the tool again with a new `tool_use` block, so limit how many retries your loop
+  allows[^hc-retries]. During development, a wrong call usually means the tool's
   `description` needs more detail[^hc-desc]. If you need inputs that always match the schema, the API
   offers strict tool use, with `strict: true` on the tool definition[^hc-strict]. Even then the tool itself
   can still fail, so you still need error results.

@@ -77,7 +77,7 @@ Here the client asks a shop's server for its tools, and the server answers:
 ]}}
 ```
 
-A tool has a `name`, a `description` and an `inputSchema`, a JSON Schema for its input[^spec-tool]. It
+A tool has a `name` and an `inputSchema`, a JSON Schema for its input, and can also have a `description`[^spec-tool]. It
 looks like the tool definitions you wrote, with one difference in spelling: the Claude API calls the
 schema `input_schema`[^dt-fields]. To run the tool, the client sends `tools/call` with the tool's `name`
 and its `arguments`[^spec-call]. The result holds a `content` list, which can mix several items of
@@ -173,7 +173,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.
