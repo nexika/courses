@@ -56,7 +56,8 @@ Then why check at all? Because "follows the schema" has exceptions:
 
 - **A refusal.** Claude can decline a request. The reply then has the stop reason `refusal`, and its
   output may not match your schema[^so-refusal]. A refusal is a normal, successful reply, not an
-  error[^stop-refusal]. Sending the same request again is not the documented fix: a request refused by
+  error[^stop-refusal]. A refusal reply has a `stop_details` object whose `category` names the policy
+  area that caused the refusal[^refusal-category], and the category can be `null`[^refusal-category-null]. Sending the same request again is not the documented fix: a request refused by
   Claude Opus 5.5 can usually be answered if you send it to another Claude model, by changing
   `model`[^refusal-fallback].
 - **A cut-off reply.** If the reply reaches `max_tokens`, the JSON may be incomplete. The documented fix is
@@ -169,9 +170,9 @@ the text into Python values.
 - **Asking for Claude's reasoning in a field.** A field that asks for the model's thinking or
   step-by-step reasoning may cause a refusal. Ask for a short explanation instead[^so-reasoning].
 - **Retrying without a limit.** Every attempt costs tokens. Stop after a few, and do not send a refused
-  request again unchanged: the documented fix is another model[^refusal-fallback], except for a
-  `reasoning_extraction` refusal (the kind a reasoning field causes): change the prompt
-  instead[^refusal-reasoning].
+  request again unchanged: the documented fix is another model[^refusal-fallback], unless
+  `stop_details.category` is `reasoning_extraction`, which a field asking for Claude's reasoning can
+  cause[^so-reasoning]: then change the prompt[^refusal-reasoning].
 
 ## Your exercise
 
@@ -238,3 +239,5 @@ refusal, cut-off reply, enum case, and rules the API does not check.
 [^py-bool]: Built-in Types (Python documentation), <https://docs.python.org/3/library/stdtypes.html>
 [^so-reasoning]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
 [^refusal-reasoning]: Stop reasons and fallback, <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons>
+[^refusal-category]: Refusals and fallback, <https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback>
+[^refusal-category-null]: Refusals and fallback, <https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback>

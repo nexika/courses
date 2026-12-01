@@ -73,6 +73,14 @@
    "retrieved": "2026-12-01",
    "volatile": false
   },
+  "hc-result-fields": {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "title": "Handle tool calls",
+   "kind": "doc",
+   "quote": "tool_use_id: The id of the tool_use block that this result answers. content (optional): The result of the tool as a string or a list of content blocks.",
+   "retrieved": "2026-12-01",
+   "volatile": false
+  },
   "hc-continue": {
    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
    "title": "Handle tool calls",
@@ -136,6 +144,14 @@
    "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request.",
    "retrieved": "2026-12-01",
    "volatile": false
+  },
+  "threads": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+   "title": "Using the Messages API",
+   "kind": "doc",
+   "quote": "With message threads, in beta, the API can keep the conversation, so that each later request sends only the new messages.",
+   "retrieved": "2026-12-01",
+   "volatile": true
   },
   "ov-guess": {
    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",

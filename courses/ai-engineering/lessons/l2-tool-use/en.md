@@ -49,7 +49,7 @@ Here is the **tool exchange**, for the question `Where is order A-1042?`:
 3) Your code runs the tool with that input.
 4) You send a new request: the whole conversation so far, Claude's reply as an `assistant` turn, and a
    `user` turn with a `tool_result` block. Its `tool_use_id` is the `id` of the call it answers, and its
-   `content` is the result[^hc-result].
+   `content` is the result[^hc-result][^hc-result-fields].
 5) Claude reads the result and writes its answer[^hc-continue].
 
 Steps two to four are one **round**: a reply that asks for tools, plus the results your code sends back.
@@ -63,7 +63,8 @@ text[^hc-order].
 **The tool loop** repeats this. While the stop reason is `tool_use`, run the tools and continue the
 conversation. Any other stop reason ends the loop: Claude has answered, or stopped for a reason your code
 must handle[^hw-loop]. Each round costs another request, and by default every request sends the whole history again[^stateless], so put a
-limit on the number of rounds.
+limit on the number of rounds. A beta feature, message threads, can keep the conversation, so that
+each later request sends only the new messages[^threads]. This course always sends the whole history.
 
 Tools cost tokens. The tool definitions count as input tokens[^ov-price], and the API adds a system prompt
 that enables tool use[^ov-enables]: 286 tokens on Claude Opus 5.5[^ov-prompt].
@@ -231,6 +232,7 @@ idea" again.
 [^hc-block]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-comment]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^hc-result]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
+[^hc-result-fields]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-continue]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-roles]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-order]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
@@ -240,6 +242,7 @@ idea" again.
 [^ov-enables]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-runner]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^stateless]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
+[^threads]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
 [^ov-guess]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-untrusted]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-forced]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>

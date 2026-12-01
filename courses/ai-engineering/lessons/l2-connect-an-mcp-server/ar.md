@@ -119,8 +119,10 @@ user. ويأخذ المدخل كله من ذلك النطاق، ولا يخلط 
   فإذا قبلت، صارت الموافقات المُضافة إلى git في المشروع معتمدة[^cc-trust]. لذلك اقرأ `.mcp.json` و`.claude/settings.json`
   في المشروع المستنسَخ قبل أن تثق به. لكنه في
   تشغيلات `claude -p` (حين يُشغَّل Claude Code من سكربت، ولا أحد يجيب عن الأسئلة)، وجلسات Agent SDK (برامج مبنية على Agent SDK من Anthropic، في
-  مستوى لاحق من هذا المقرر)، والجلسات السحابية (Claude Code يعمل على جهاز بعيد) خارج سلاسل المحادثة في مشروع، يحمّل Claude Code خوادم المشروع دون أن يسأل[^cc-noprompt]: فاقرأ `.mcp.json` في المشروع قبل أن تشغّل عليه
-  Claude Code دون إشراف.
+  مستوى لاحق من هذا المقرر)، والجلسات السحابية (Claude Code يعمل على جهاز بعيد)، يحمّل Claude Code خوادم المشروع دون أن يسأل[^cc-noprompt]: فاقرأ `.mcp.json` في المشروع قبل أن تشغّل عليه
+  Claude Code دون إشراف. والاستثناء هو السلاسل (threads) داخل Project في claude.ai. وProject ميزة تبدأ فيها
+  محادثة واحدة سلسلة لكل مهمة، وكل سلسلة جلسة سحابية ما لم تسمح بتشغيلها على جهازك[^cp-threads].
+  والسلسلة السحابية في Project لا تحمّل خوادم `.mcp.json` من المستودع أصلًا[^cp-nomcp]، أما السلسلة التي تعمل على جهازك فتعمل مع خوادم MCP الموجودة عليه[^cp-local].
 
 **استخدام أدوات الخادم**
 
@@ -234,7 +236,7 @@ claude mcp list
 - **إعطاء الخادم أكثر مما يحتاج.** مجلد واحد، ومستخدم للقراءة فقط، والأدوات التي تستخدمها
   فقط. فمستخدم قاعدة البيانات للقراءة فقط، مثلًا، لا يستطيع تغيير البيانات[^cc-readonly]. وامنع الأدوات التي لا تريدها بقواعد الأذونات[^perm-mcp].
 - **"يسأل Claude Code دائمًا قبل تحميل خوادم المشروع."** ليس في تشغيلات `claude -p`، ولا في جلسات Agent
-  SDK، ولا في الجلسات السحابية خارج سلاسل المحادثة في مشروع[^cc-noprompt]، ولا بعد أن تثق بمجلد توافق عليها
+  SDK، ولا في الجلسات السحابية[^cc-noprompt] (أما السلاسل السحابية داخل Project في claude.ai فلا تحمّلها أصلًا[^cp-nomcp])، ولا بعد أن تثق بمجلد توافق عليها
   إعداداته المُضافة إلى git[^cc-trust].
 
 ## تمرينك
@@ -303,6 +305,9 @@ python3 -m unittest discover -s ../tests
 [^cc-approve]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^cc-clone]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^cc-noprompt]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
+[^cp-threads]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
+[^cp-nomcp]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
+[^cp-local]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
 [^cc-nodash]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^perm-mcp]: Configure permissions, <https://code.claude.com/docs/en/permissions>
 [^cc-env-locations]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>

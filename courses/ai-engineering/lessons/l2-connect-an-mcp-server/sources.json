@@ -360,6 +360,30 @@
    "quote": "Allow rules accept tool-name globs only after a literal mcp__<server>__ prefix. The server segment must be glob-free so the rule names a specific server you configured. mcp__puppeteer__* matches every tool from the puppeteer server, and mcp__github__get_* matches its get_ tools. An unanchored allow glob such as \"*\", \"B*\", or \"mcp__*\" is skipped and doesn’t auto-approve anything.",
    "retrieved": "2026-12-01",
    "volatile": true
+  },
+  "cp-threads": {
+   "url": "https://code.claude.com/docs/en/claude-projects",
+   "title": "Let Claude coordinate ongoing work with Projects",
+   "kind": "doc",
+   "retrieved": "2026-12-01",
+   "volatile": true,
+   "quote": "A project is one ongoing conversation where Claude coordinates a stream of related work for you. You tell it what needs doing and it starts a thread for each task. Threads run in parallel, and you can check on them and steer them from your phone. Each one is a cloud session unless you let Claude run it on your computer."
+  },
+  "cp-nomcp": {
+   "url": "https://code.claude.com/docs/en/claude-projects",
+   "title": "Let Claude coordinate ongoing work with Projects",
+   "kind": "doc",
+   "retrieved": "2026-12-01",
+   "volatile": true,
+   "quote": "A cloud thread starts with each repository's CLAUDE.md instructions, but not the repositories' .mcp.json servers"
+  },
+  "cp-local": {
+   "url": "https://code.claude.com/docs/en/claude-projects",
+   "title": "Let Claude coordinate ongoing work with Projects",
+   "kind": "doc",
+   "quote": "Works with the files, tools, MCP servers, and Claude Code settings on that machine",
+   "retrieved": "2026-12-01",
+   "volatile": true
   }
  }
 }

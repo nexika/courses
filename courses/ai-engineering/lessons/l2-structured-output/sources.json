@@ -232,6 +232,22 @@
    "quote": "A reasoning_extraction refusal is an exception: change the prompt instead of retrying on another model",
    "retrieved": "2026-12-01",
    "volatile": false
+  },
+  "refusal-category": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "title": "Refusals and fallback",
+   "kind": "doc",
+   "quote": "Its stop_details.category names the policy area",
+   "retrieved": "2026-12-01",
+   "volatile": false
+  },
+  "refusal-category-null": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "title": "Refusals and fallback",
+   "kind": "doc",
+   "quote": "The stop_details object is always present on a refusal, but its category and explanation fields can be null",
+   "retrieved": "2026-12-01",
+   "volatile": false
   }
  }
 }

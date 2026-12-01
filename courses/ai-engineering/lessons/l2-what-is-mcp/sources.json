@@ -344,6 +344,14 @@
    "quote": "If you receive an error such as \"tool_use ids were found without tool_result blocks immediately after\", check that your tool results are formatted correctly.",
    "retrieved": "2026-12-01",
    "volatile": false
+  },
+  "dt-desc": {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "title": "Define tools",
+   "kind": "doc",
+   "quote": "Provide extremely detailed descriptions. This is by far the most important factor in tool performance.",
+   "retrieved": "2026-12-01",
+   "volatile": false
   }
  }
 }

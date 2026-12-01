@@ -21,6 +21,7 @@ def claude_tools(server, listing, routes=None):
     server is the name you gave the server; listing is its JSON-RPC response to tools/list.
     Each tool's name becomes server + "__" + its MCP name, with every character the API does not
     accept replaced by "_". Its inputSchema becomes input_schema.
+    A tool with no description gets an empty one ("").
     routes maps each Claude tool name to (server, MCP tool name); pass the same dict for every server,
     and the function adds to it. Return (tools, routes).
     Raise ValueError if the response is an error, or if a name is too long or already taken.

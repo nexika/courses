@@ -53,7 +53,9 @@ Claude نص JSON صالحًا يطابق مخططك، في كتلة النص م�
 فلماذا الفحص إذن؟ لأن عبارة «يتبع المخطط» لها استثناءات:
 
 - **الرفض.** قد يرفض Claude طلبًا. عندها يكون سبب التوقف `refusal`، وقد لا تطابق مخرجات الإجابة
-  مخططك[^so-refusal]. والرفض إجابة عادية ناجحة، وليس خطأً[^stop-refusal]. وإعادة الطلب نفسه ليست
+  مخططك[^so-refusal]. والرفض إجابة عادية ناجحة، وليس خطأً[^stop-refusal]. وتحتوي إجابة الرفض على الكائن
+  `stop_details`، وفيه الحقل `category` الذي يسمّي مجال سياسة الاستخدام الذي سبّب الرفض[^refusal-category].
+  وقد تكون قيمة `category` هي `null`[^refusal-category-null]. وإعادة الطلب نفسه ليست
   الحل الموثّق: فالطلب الذي يرفضه Claude Opus 5.5 يُجاب عنه عادةً إذا أرسلته إلى نموذج Claude آخر،
   بتغيير `model`[^refusal-fallback].
 - **الإجابة المقطوعة.** إذا بلغت الإجابة `max_tokens`، فقد يكون JSON ناقصًا. والحل الموثّق أن تعيد
@@ -164,8 +166,9 @@ for path in sorted(folder.glob("sample_*.json")):
 - **طلب تفكير Claude في حقل.** الحقل الذي يطلب تفكير النموذج أو استدلاله خطوة بخطوة قد يسبّب رفضًا.
   اطلب شرحًا قصيرًا بدلًا من ذلك[^so-reasoning].
 - **إعادة المحاولة بلا حد.** كل محاولة تكلّف رموزًا. توقف بعد بضع محاولات، ولا تُعِد إرسال طلب مرفوض
-  كما هو: فالحل الموثّق نموذج آخر[^refusal-fallback]، إلا في رفض `reasoning_extraction` (وهو ما يسبّبه
-  حقل يطلب الاستدلال): عندها غيّر نص الطلب بدلًا من ذلك[^refusal-reasoning].
+  كما هو: فالحل الموثّق نموذج آخر[^refusal-fallback]، إلا إذا كانت قيمة `stop_details.category` هي
+  `reasoning_extraction`. وقد يسبّب هذه القيمة حقلٌ يطلب استدلال Claude[^so-reasoning]. عندها غيّر نص
+  الطلب[^refusal-reasoning].
 
 ## تمرينك
 
@@ -231,3 +234,5 @@ python3 -m unittest discover -s ../tests
 [^py-bool]: Built-in Types (Python documentation), <https://docs.python.org/3/library/stdtypes.html>
 [^so-reasoning]: Structured outputs, <https://platform.claude.com/docs/en/build-with-claude/structured-outputs>
 [^refusal-reasoning]: Stop reasons and fallback, <https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons>
+[^refusal-category]: Refusals and fallback, <https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback>
+[^refusal-category-null]: Refusals and fallback, <https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback>

@@ -193,6 +193,10 @@ message. Change the order number in `use` to `A-999` and run it again: the serve
 true, and the `tool_result` gets `is_error`. This demo also calls the tool without asking anyone: a real host
 must get the user's consent first[^spec-consent].
 
+When a server gives no description, this host sends an empty one. Claude then has only the name and the
+schema to choose the tool, so it will choose it less well: the description is by far the most important
+factor in how well a tool works[^dt-desc] (see "Give Claude a tool").
+
 A real server is a separate program, and a real host speaks to it through a transport. The lesson
 "Connect an MCP server" connects one to Claude Code.
 
@@ -283,6 +287,7 @@ tools, resources and prompts again.
 [^hc-is-error]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^spec-safety]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
 [^spec-consent]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
+[^dt-desc]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^spec-input]: MCP specification: Tools, <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^jsonrpc-codes]: JSON-RPC 2.0 Specification, <https://www.jsonrpc.org/specification>
 [^hc-follow]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>

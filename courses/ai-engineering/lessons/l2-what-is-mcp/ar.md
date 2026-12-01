@@ -191,6 +191,9 @@ print("tool_result for Claude:", json.dumps(result))
 `tool_result` على `is_error`. ويستدعي هذا العرض الأداة دون أن يسأل أحدًا: أما المضيف الحقيقي فيجب أن يحصل
 على موافقة المستخدم أولًا[^spec-consent].
 
+إذا لم يعطِ الخادم وصفًا، يرسل هذا المضيف وصفًا فارغًا. عندها لا يملك Claude إلا الاسم والمخطط ليختار
+الأداة، فيختارها بدقة أقل: الوصف هو أهم عامل بفارق كبير في أداء الأداة[^dt-desc] (انظر درس "أعطِ Claude أداة").
+
 الخادم الحقيقي برنامج مستقل، والمضيف الحقيقي يكلّمه عبر ناقل. ودرس "اربط خادم MCP" يربط خادمًا حقيقيًا
 بـ Claude Code.
 
@@ -279,6 +282,7 @@ python3 -m unittest discover -s ../tests
 [^hc-is-error]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^spec-safety]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
 [^spec-consent]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
+[^dt-desc]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^spec-input]: MCP specification: Tools, <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^jsonrpc-codes]: JSON-RPC 2.0 Specification, <https://www.jsonrpc.org/specification>
 [^hc-follow]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
