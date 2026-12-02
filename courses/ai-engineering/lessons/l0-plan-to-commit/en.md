@@ -14,8 +14,7 @@ puts them in order, for one whole change.
 When a session does not go the way you expected, one usual reason is that Claude built something
 different from what you had in mind[^wrong-problem]. For changes you want to review before they touch
 disk, Anthropic's docs say to switch to plan mode: Claude reads files and proposes a plan, and makes no
-edits until you approve[^separate]. Claude itself works through three phases: gather context, take
-action, and verify results[^phases]. This lesson puts your own four steps around them: **explore**,
+edits until you approve[^separate]. This lesson builds one change in four steps: **explore**,
 **plan**, **implement**, **commit**.
 
 **Plan mode.** Plan mode tells Claude to research and propose changes without making them. Claude
@@ -55,8 +54,7 @@ Here is the whole loop on one example. You want `tip` to refuse a negative perce
 
 **When not to plan.** Plan mode adds a step before any edit: Claude explores and writes a plan, and
 you review it. The docs list it as best for exploring a codebase before changing it[^overhead], and
-`/plan` as the way into plan mode before a large change[^one-sentence]. Their tips for new users say to
-start in plan mode for anything touching multiple files[^planning-useful]. This lesson's rule of thumb
+`/plan` as the way into plan mode before a large change[^one-sentence]. This lesson's rule of thumb
 for the other side: if you could describe the diff in one sentence, you can skip the plan. The change
 above is that small: you plan it here to practise the steps.
 
@@ -218,11 +216,10 @@ commit are yours to practise. Your `git log` should end with one commit that cha
 
 ## Check yourself
 
-Answer the questions in `quiz.json`. If they are hard, read the five steps in "The idea" again.
+Answer the questions in `quiz.json`. If they are hard, read "The idea" again.
 
 [^wrong-problem]: Claude Code docs, Best practices for Claude Code.
 [^separate]: Claude Code docs, Common workflows.
-[^phases]: Claude Code docs, How Claude Code works.
 [^plan-mode]: Claude Code docs, Choose a permission mode.
 [^start-plan]: Claude Code docs, Common workflows.
 [^enter-plan]: Claude Code docs, Choose a permission mode.
@@ -236,7 +233,6 @@ Answer the questions in `quiz.json`. If they are hard, read the five steps in "T
 [^commit-step]: Claude Code docs, Quickstart.
 [^overhead]: Claude Code docs, Choose a permission mode.
 [^one-sentence]: Claude Code docs, Commands.
-[^planning-useful]: Claude Code docs, Communications kit.
 [^course-correct]: Claude Code docs, Best practices for Claude Code.
 [^approve-auto]: Claude Code docs, Choose a permission mode.
 [^auto-edits]: Claude Code docs, Choose a permission mode.

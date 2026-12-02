@@ -17,14 +17,6 @@
    "retrieved": "2026-12-02",
    "volatile": false
   },
-  "phases": {
-   "url": "https://code.claude.com/docs/en/how-claude-code-works",
-   "title": "Claude Code docs: How Claude Code works",
-   "kind": "doc",
-   "quote": "When you give Claude a task, it works through three phases: gather context, take action, and verify results.",
-   "retrieved": "2026-12-02",
-   "volatile": false
-  },
   "plan-mode": {
    "url": "https://code.claude.com/docs/en/permission-modes",
    "title": "Claude Code docs: Choose a permission mode",
@@ -94,14 +86,6 @@
    "title": "Claude Code docs: Commands",
    "kind": "doc",
    "quote": "/plan switches into plan mode before a large change.",
-   "retrieved": "2026-12-02",
-   "volatile": false
-  },
-  "planning-useful": {
-   "url": "https://code.claude.com/docs/en/communications-kit",
-   "title": "Claude Code docs: Communications kit",
-   "kind": "doc",
-   "quote": "Start in plan mode for anything touching multiple files",
    "retrieved": "2026-12-02",
    "volatile": false
   },

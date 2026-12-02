@@ -84,7 +84,8 @@ Ask why it changed.
 - **Changed or deleted tests.** A `-` line in a test file can remove a check. Read it.
 - **Skipped tests.** `@unittest.skip` above a test skips it: the test no longer runs[^skip].
 - **Errors hidden instead of fixed.** Python's design principles say errors should never pass silently, unless
-  explicitly silenced[^root-cause]. A new `try` and `except` that swallows an error (catches it and carries on as if nothing happened) is worth a question.
+  explicitly silenced[^root-cause]. A new `try` and `except` that swallows an error (catches it and carries on as if nothing happened) is worth a question. Silencing an error is a decision someone should make on purpose; when Claude
+  added it, you did not make it. Ask why it is there, and whether the error should be fixed instead.
 
 Then run the tests yourself, and read their output. If you ask Claude whether the tests pass, ask
 it for evidence: the command it ran and its output. "All tests pass" on its own tells you very

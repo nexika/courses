@@ -17,8 +17,7 @@ Quand une session ne se passe pas comme prévu, une raison habituelle est que Cl
 autre chose que ce que vous aviez en tête[^wrong-problem]. Pour les modifications que vous voulez
 relire avant qu'elles n'atteignent le disque, la documentation d'Anthropic dit de passer en mode plan :
 Claude lit les fichiers et propose un plan, et ne modifie rien tant que vous n'avez pas
-approuvé[^separate]. Claude lui-même travaille en trois phases : rassembler le contexte, agir, puis
-vérifier les résultats[^phases]. Cette leçon place autour d'elles vos quatre étapes à vous :
+approuvé[^separate]. Cette leçon construit une modification en quatre étapes, les vôtres :
 **explorer**, **planifier**, **implémenter**, **faire le commit**.
 
 **Le mode plan.** Le mode plan demande à Claude de chercher et de proposer des modifications sans les
@@ -63,8 +62,7 @@ Voici la boucle entière sur un exemple. Vous voulez que `tip` refuse un pourcen
 **Quand ne pas planifier.** Le mode plan ajoute une étape avant toute modification : Claude explore
 et écrit un plan, et vous le relisez. La documentation le présente comme le mode le plus adapté pour
 explorer une base de code avant de la modifier[^overhead], et `/plan` comme le moyen de passer en mode
-plan avant une grosse modification[^one-sentence]. Ses conseils pour les nouveaux utilisateurs disent de
-commencer en mode plan pour tout ce qui touche plusieurs fichiers[^planning-useful]. La règle pratique
+plan avant une grosse modification[^one-sentence]. La règle pratique
 de cette leçon, dans l'autre sens : si vous pouvez décrire le *diff* en une phrase, vous pouvez sauter
 le plan. La modification ci-dessus est aussi petite que cela : on la planifie ici pour s'exercer aux
 étapes.
@@ -169,7 +167,7 @@ source pendant qu'il planifie[^plan-mode]. Le plan lui-même peut être faux. Li
 dès que Claude part dans une direction que vous ne vouliez pas[^course-correct].
 
 **« Il faut toujours planifier d'abord. »** Planifier ajoute une étape avant toute modification, et la
-documentation réserve le mode plan à une grosse modification[^one-sentence]. Pour une modification qui
+documentation destine surtout le mode plan aux grosses modifications[^one-sentence]. Pour une modification qui
 tient en une phrase, vous pouvez sauter cette étape.
 
 **« Approuver le plan, c'est approuver chaque modification. »** Pas avec
@@ -238,12 +236,10 @@ un seul *commit* qui ne modifie que `bill.py`.
 
 ## Vérifiez vos acquis
 
-Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relisez les cinq étapes de
-« L'idée ».
+Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relisez « L'idée ».
 
 [^wrong-problem]: Documentation de Claude Code, Best practices for Claude Code.
 [^separate]: Documentation de Claude Code, Common workflows.
-[^phases]: Documentation de Claude Code, How Claude Code works.
 [^plan-mode]: Documentation de Claude Code, Choose a permission mode.
 [^start-plan]: Documentation de Claude Code, Common workflows.
 [^enter-plan]: Documentation de Claude Code, Choose a permission mode.
@@ -257,7 +253,6 @@ Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relis
 [^commit-step]: Documentation de Claude Code, Quickstart.
 [^overhead]: Documentation de Claude Code, Choose a permission mode.
 [^one-sentence]: Documentation de Claude Code, Commands.
-[^planning-useful]: Documentation de Claude Code, Communications kit.
 [^course-correct]: Documentation de Claude Code, Best practices for Claude Code.
 [^approve-auto]: Documentation de Claude Code, Choose a permission mode.
 [^auto-edits]: Documentation de Claude Code, Choose a permission mode.

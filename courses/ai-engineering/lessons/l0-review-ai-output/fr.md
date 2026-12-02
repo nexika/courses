@@ -90,7 +90,9 @@ l'addition avec le pourboire fait 110.0. Une assertion (une ligne qui vérifie u
 - **Les tests désactivés.** `@unittest.skip` au-dessus d'un test le fait sauter : il ne s'exécute
   plus[^skip].
 - **Les erreurs cachées au lieu d'être corrigées.** Les principes de conception de Python disent que
-  les erreurs ne doivent jamais passer en silence, sauf si on les fait taire explicitement[^root-cause]. Un nouveau `try` et `except` qui avale une erreur (l'attrape et continue comme si de rien n'était) mérite une question.
+  les erreurs ne doivent jamais passer en silence, sauf si on les fait taire explicitement[^root-cause]. Un nouveau `try` et `except` qui avale une erreur (l'attrape et continue comme si de rien n'était) mérite une question. Faire taire une erreur est une décision à prendre exprès ; quand Claude
+  l'a ajouté, ce n'est pas vous qui l'avez prise. Demandez pourquoi il est là, et si l'erreur ne
+  devrait pas plutôt être corrigée.
 
 Lancez ensuite les tests vous-même et lisez leur sortie. Si vous demandez à Claude si les tests
 passent, demandez-lui des preuves : la commande lancée et sa
