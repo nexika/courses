@@ -70,9 +70,9 @@
    ],
    "answer": 1,
    "explain": {
-    "en": "Planning adds overhead. The guide says that if you could describe the diff in one sentence, you can skip the plan. Plan mode helps most when the approach is unclear, the change touches several files, or you do not know the code.",
-    "ar": "التخطيط له كلفة. يقول الدليل إنك إن استطعت وصف الفروق بجملة واحدة، فبإمكانك تخطّي الخطة. ويفيد وضع التخطيط أكثر حين تكون الطريقة غير واضحة، أو يمسّ التغيير عدة ملفات، أو لا تعرف الكود.",
-    "fr": "Planifier a un coût. Le guide dit que si vous pouvez décrire le diff en une phrase, vous pouvez sauter le plan. Le mode plan aide surtout quand l'approche n'est pas claire, que la modification touche plusieurs fichiers, ou que vous ne connaissez pas le code."
+    "en": "Planning adds a step before any edit. Anthropic's docs aim plan mode at exploring a codebase before changing it and at a large change. A one-sentence fix is none of these, so you can skip the plan.",
+    "ar": "يضيف التخطيط خطوة قبل أي تعديل. وتوجّه وثائق Anthropic وضع التخطيط إلى استكشاف قاعدة الكود قبل تغييرها وإلى التغيير الكبير. وإصلاح تصفه بجملة واحدة ليس من ذلك، فيمكنك تخطّي الخطة.",
+    "fr": "Planifier ajoute une étape avant toute modification. La documentation d'Anthropic destine surtout le mode plan à l'exploration d'une base de code avant de la modifier et aux grosses modifications. Une correction qui tient en une phrase n'est rien de tout cela : vous pouvez sauter le plan."
    }
   },
   {

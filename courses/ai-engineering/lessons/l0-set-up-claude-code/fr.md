@@ -72,7 +72,7 @@ en cours[^shift-tab].
 
 ## Essayez
 
-Il vous faut un compte Claude pour utiliser Claude Code : un abonnement Claude (Pro, Max, Team ou
+Il vous faut un compte Claude pour utiliser Claude Code : un abonnement Claude (Pro, Max, Ultra, Team ou
 Enterprise), un compte Claude Console (accès à l'API avec des crédits prépayés)[^console], ou un accès via un fournisseur cloud pris en charge[^account].
 Ces services sont payants : regardez le prix avant de vous inscrire.
 
@@ -211,9 +211,9 @@ en mode auto, où un classifieur décide à votre place[^auto-default]. Lancez
 chaque action.
 
 **« Une fois lancé, je ne peux plus l'arrêter. »** Appuyez sur `Esc` pour arrêter Claude
-immédiatement[^esc]. Avant de modifier un fichier, Claude en garde une copie ; appuyez deux fois sur
+immédiatement[^esc]. Claude Code garde une copie des fichiers que Claude modifie ; appuyez deux fois sur
 `Esc` pour revenir à un état antérieur, ou demandez à Claude d'annuler[^rewind]. Ce retour en arrière
-ne couvre pas tout : il ne suit pas les fichiers modifiés par des commandes Bash[^bash-untracked].
+ne couvre pas tout : il ne suit pas un fichier modifié uniquement par des commandes Bash[^bash-untracked].
 Faites des *commits* : git pourra toujours vous rendre votre travail.
 
 ## Votre exercice

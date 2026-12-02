@@ -6,47 +6,47 @@
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
    "quote": "Claude stops when the work looks done.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "trust-gap": {
    "url": "https://code.claude.com/docs/en/best-practices",
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
-   "quote": "Claude produces a plausible-looking implementation that doesn’t handle edge cases.",
-   "retrieved": "2026-10-09",
+   "quote": "Claude tends to read a request conservatively and build the smallest thing that satisfies it, since it can’t see how much you were hoping for. When you want the fuller version, with the edge cases handled and the natural follow-on included, say so",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "verify": {
    "url": "https://code.claude.com/docs/en/best-practices",
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
-   "quote": "Always provide verification (tests, scripts, screenshots). If you can’t verify it, don’t ship it.",
-   "retrieved": "2026-10-09",
+   "quote": "If it has nothing to run that tells it whether the work actually is done, \"looks done\" is all it has to go on. In practice that makes you the test suite",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "evidence": {
    "url": "https://code.claude.com/docs/en/best-practices",
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
-   "quote": "Have Claude show evidence rather than asserting success: the test output, the command it ran and what it returned, or a screenshot of the result.",
-   "retrieved": "2026-10-09",
+   "quote": "ask Claude for evidence: the command it ran and its output, or the screenshot. \"All tests pass\" on its own tells you very little",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "root-cause": {
-   "url": "https://code.claude.com/docs/en/best-practices",
-   "title": "Claude Code docs: Best practices for Claude Code",
-   "kind": "doc",
-   "quote": "address the root cause, don’t suppress the error",
-   "retrieved": "2026-10-09",
+   "url": "https://peps.python.org/pep-0020/",
+   "title": "PEP 20: The Zen of Python",
+   "kind": "spec",
+   "quote": "Errors should never pass silently. Unless explicitly silenced.",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "not-git": {
    "url": "https://code.claude.com/docs/en/best-practices",
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
-   "quote": "Checkpoints only track changes made through Claude’s file editing tools. Changes made through Bash commands or external processes are not captured. This isn’t a replacement for git.",
-   "retrieved": "2026-10-09",
+   "quote": "Checkpoints cover the files Claude edited with its own file tools in your main conversation, so a file that only a Bash command touched isn’t restored. They work alongside git rather than replacing it.",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "slash-diff": {
@@ -54,7 +54,7 @@
    "title": "Claude Code docs: Interactive mode",
    "kind": "doc",
    "quote": "Run /diff to look over the changes in your working tree without leaving Claude Code.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": true
   },
   "accept-edits": {
@@ -62,15 +62,15 @@
    "title": "Claude Code docs: Choose a permission mode",
    "kind": "doc",
    "quote": "Use acceptEdits when you want to review changes in your editor or via git diff after the fact rather than approving each edit inline.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": true
   },
   "code-review": {
    "url": "https://code.claude.com/docs/en/best-practices",
    "title": "Claude Code docs: Best practices for Claude Code",
    "kind": "doc",
-   "quote": "run the bundled /code-review skill, which reviews the current diff for bugs in a fresh subagent and returns findings to the session.",
-   "retrieved": "2026-10-09",
+   "quote": "in the terminal, /code-review reviews the diff in a fresh subagent that never saw your conversation.",
+   "retrieved": "2026-12-02",
    "volatile": true
   },
   "git-diff": {
@@ -78,7 +78,7 @@
    "title": "Git documentation: git-diff",
    "kind": "doc",
    "quote": "Show changes between the working tree and the index or a tree",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "git-header": {
@@ -86,7 +86,7 @@
    "title": "Git documentation: git-diff",
    "kind": "doc",
    "quote": "It is preceded by a \"git diff\" header that looks like this: diff --git a/file1 b/file2",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "dev-null": {
@@ -94,7 +94,7 @@
    "title": "Git documentation: git-diff",
    "kind": "doc",
    "quote": "Similar to the two-line header for the traditional unified diff format, /dev/null is used to signal created or deleted files.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "plus-minus": {
@@ -102,7 +102,7 @@
    "title": "Git documentation: git-diff",
    "kind": "doc",
    "quote": "a single column that has - (minus — appears in A but removed in B), + (plus — missing in A but added to B), or \" \" (space — unchanged) prefix",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "hunks": {
@@ -110,7 +110,7 @@
    "title": "GNU diffutils manual: Detailed Description of Unified Format",
    "kind": "doc",
    "quote": "Next come one or more hunks of differences; each hunk shows one area where the files differ.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "hunk-header": {
@@ -118,7 +118,7 @@
    "title": "GNU diffutils manual: Detailed Description of Unified Format",
    "kind": "doc",
    "quote": "Unified format hunks look like this: @@ from-file-line-numbers to-file-line-numbers @@",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "difflib": {
@@ -126,7 +126,7 @@
    "title": "Python documentation: difflib",
    "kind": "doc",
    "quote": "Unified diffs are a compact way of showing just the lines that have changed plus a few lines of context.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "git-restore": {
@@ -134,7 +134,7 @@
    "title": "Git documentation: git-restore",
    "kind": "doc",
    "quote": "Restore specified paths in the working tree with some contents from a restore source.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "hunk-one": {
@@ -142,7 +142,7 @@
    "title": "GNU diffutils manual: Detailed Description of Unified Format",
    "kind": "doc",
    "quote": "If a hunk contains just one line, only its start line number appears.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "git-add": {
@@ -150,7 +150,7 @@
    "title": "Git documentation: git-add",
    "kind": "doc",
    "quote": "Add contents of new or changed files to the index. The \"index\" (also known as the \"staging area\") is what you use to prepare the contents of the next commit.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "skip": {
@@ -158,7 +158,7 @@
    "title": "Python documentation: unittest",
    "kind": "doc",
    "quote": "Unconditionally skip the decorated test.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "git-status": {
@@ -166,7 +166,7 @@
    "title": "Git documentation: git-status",
    "kind": "doc",
    "quote": "Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
   },
   "restore-index": {
@@ -174,8 +174,16 @@
    "title": "Git documentation: git-restore",
    "kind": "doc",
    "quote": "By default, if --staged is given, the contents are restored from HEAD, otherwise from the index.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-02",
    "volatile": false
+  },
+  "cp-prompt": {
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "title": "Checkpointing",
+   "kind": "doc",
+   "quote": "Every prompt you send that starts a turn creates a new checkpoint",
+   "retrieved": "2026-12-02",
+   "volatile": true
   }
  }
 }

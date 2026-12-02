@@ -11,10 +11,11 @@
 In the first two lessons you approved actions one at a time and read the diff they left. This lesson
 puts them in order, for one whole change.
 
-Letting Claude jump straight to coding can produce code that solves the wrong problem[^wrong-problem].
-Anthropic's guide gives the remedy: separate research and planning from implementation[^separate].
-The workflow it recommends has four phases[^phases]: **explore**, **plan**, **implement**,
-**commit**.
+When a session does not go the way you expected, one usual reason is that Claude built something
+different from what you had in mind[^wrong-problem]. For changes you want to review before they touch
+disk, Anthropic's docs say to switch to plan mode: Claude reads files and proposes a plan, and makes no
+edits until you approve[^separate]. This lesson builds one change in four steps: **explore**,
+**plan**, **implement**, **commit**.
 
 **Plan mode.** Plan mode tells Claude to research and propose changes without making them. Claude
 reads files, runs shell commands to explore, and writes a plan, but does not edit your
@@ -31,8 +32,8 @@ Approving a plan exits plan mode, and Claude starts editing[^approve-exits]. You
 `Ctrl+G` to open the plan in your text editor and change it yourself before Claude goes on[^ctrl-g].
 
 **A check Claude can run.** Before Claude implements anything, give it a way to know when it is
-done, such as tests[^check]. The guide's example prompt says it directly:
-write a failing test that reproduces the issue, then fix it[^failing-test]. A failing test is a test
+done, such as tests[^check]. The guide's example prompt for a login bug says it directly:
+write a failing test that reproduces it, then fix it[^failing-test]. A failing test is a test
 that describes what you want and fails today, because the code does not do it yet.
 
 **One change, one commit.** A commit records the current contents of the index with a message that
@@ -51,14 +52,19 @@ Here is the whole loop on one example. You want `tip` to refuse a negative perce
 - **Commit**: ask Claude to commit with a descriptive message[^commit-step], read the `git commit`
   command in the permission prompt, and approve it.
 
-**When not to plan.** Plan mode is useful, but also adds overhead[^overhead]: it takes extra time and attention. If you could describe
-the diff in one sentence, skip the plan[^one-sentence]. The change above is that small: you plan it
-here to practise the steps. Planning is most useful when you are uncertain about the approach, when
-the change modifies multiple files, or when you are unfamiliar with the code[^planning-useful].
+**When not to plan.** Plan mode adds a step before any edit: Claude explores and writes a plan, and
+you review it. The docs list it as best for exploring a codebase before changing it[^overhead], and
+`/plan` as the way into plan mode before a large change[^one-sentence]. This lesson's rule of thumb
+for the other side: if you could describe the diff in one sentence, you can skip the plan. The change
+above is that small: you plan it here to practise the steps.
 
 ## Try it
 
 Use the `tip-calc` project from the first lesson. Start Claude Code in Manual mode, as before.
+
+First run `git status`. If `tip.py` still has the change from the first lesson, commit it on its own, or
+throw it away with `git restore tip.py`. Start each change from a clean folder, so the diff shows only
+that change.
 
 ### Write the check first
 
@@ -147,11 +153,11 @@ what changed. Run `git log --oneline` to see your two commits: the test, then th
 ## Common mistakes
 
 **"Plan mode makes the change safe."** Plan mode keeps Claude from editing your source while it
-plans[^plan-mode]. The plan itself can still be wrong. Read it, and correct Claude as soon as you
-notice it going off track[^course-correct].
+plans[^plan-mode]. The plan itself can still be wrong. Read it, and step in as soon as Claude heads
+somewhere you did not intend[^course-correct].
 
-**"Always plan first."** Planning adds overhead[^overhead]. For a change you can describe in one
-sentence, skip it[^one-sentence].
+**"Always plan first."** Planning adds a step before any edit, and the docs aim plan mode at a large
+change[^one-sentence]. For a change you can describe in one sentence, you can skip it.
 
 **"Approving the plan means approving every edit."** Not with **Yes, manually approve edits**: you
 still review each edit[^approve-manual]. The other approve option, **Yes, and use auto mode**, starts auto mode; where auto mode is not
@@ -214,13 +220,12 @@ commit are yours to practise. Your `git log` should end with one commit that cha
 
 ## Check yourself
 
-Answer the questions in `quiz.json`. If they are hard, read the five steps in "The idea" again.
+Answer the questions in `quiz.json`. If they are hard, read "The idea" again.
 
 [^wrong-problem]: Claude Code docs, Best practices for Claude Code.
-[^separate]: Claude Code docs, Best practices for Claude Code.
-[^phases]: Claude Code docs, Best practices for Claude Code.
+[^separate]: Claude Code docs, Common workflows.
 [^plan-mode]: Claude Code docs, Choose a permission mode.
-[^start-plan]: Claude Code docs, Best practices for Claude Code.
+[^start-plan]: Claude Code docs, Common workflows.
 [^enter-plan]: Claude Code docs, Choose a permission mode.
 [^approve-manual]: Claude Code docs, Choose a permission mode.
 [^keep-planning]: Claude Code docs, Choose a permission mode.
@@ -229,10 +234,9 @@ Answer the questions in `quiz.json`. If they are hard, read the five steps in "T
 [^check]: Claude Code docs, Best practices for Claude Code.
 [^failing-test]: Claude Code docs, Best practices for Claude Code.
 [^git-commit]: Git documentation, git-commit.
-[^commit-step]: Claude Code docs, Best practices for Claude Code.
-[^overhead]: Claude Code docs, Best practices for Claude Code.
-[^one-sentence]: Claude Code docs, Best practices for Claude Code.
-[^planning-useful]: Claude Code docs, Best practices for Claude Code.
+[^commit-step]: Claude Code docs, Quickstart.
+[^overhead]: Claude Code docs, Choose a permission mode.
+[^one-sentence]: Claude Code docs, Commands.
 [^course-correct]: Claude Code docs, Best practices for Claude Code.
 [^approve-auto]: Claude Code docs, Choose a permission mode.
 [^auto-edits]: Claude Code docs, Choose a permission mode.

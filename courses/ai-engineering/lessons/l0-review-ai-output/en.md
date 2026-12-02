@@ -13,10 +13,10 @@ In the previous lesson you approved or refused each action. This lesson is about
 change Claude leaves in your files.
 
 Claude stops when the work looks done[^looks-done]. Looking done and being right are not the same.
-Anthropic's guide names a common failure: Claude produces a plausible-looking implementation that
-doesn't handle edge cases[^trust-gap]. An edge case is an unusual input, such as zero people sharing
-a bill. The guide's fix is direct: always provide verification (tests, scripts, screenshots); if you
-cannot verify it, do not hand it over as finished[^verify].
+Anthropic's guide warns that Claude tends to read a request conservatively and build the smallest
+thing that satisfies it: if you want the edge cases handled, you have to say so[^trust-gap]. An edge case is an unusual input, such as zero people sharing
+a bill. The guide's fix is direct: give Claude a check to run. Without one, "looks done" is all it has to
+go on, and you become the test suite[^verify].
 
 So before you accept a change, you do two things: you read the diff, and you run the tests.
 
@@ -83,12 +83,13 @@ Ask why it changed.
 - **Files outside the task.** Every file in the diff should have a reason to be there.
 - **Changed or deleted tests.** A `-` line in a test file can remove a check. Read it.
 - **Skipped tests.** `@unittest.skip` above a test skips it: the test no longer runs[^skip].
-- **Errors hidden instead of fixed.** The guide asks Claude to address the root cause, not suppress
-  the error[^root-cause]. A new `try` and `except` that swallows an error (catches it and carries on as if nothing happened) is worth a question.
+- **Errors hidden instead of fixed.** Python's design principles say errors should never pass silently, unless
+  explicitly silenced[^root-cause]. A new `try` and `except` that swallows an error (catches it and carries on as if nothing happened) is worth a question. Silencing an error is a decision someone should make on purpose; when Claude
+  added it, you did not make it. Ask why it is there, and whether the error should be fixed instead.
 
-Then run the tests yourself, and read their output. If you ask Claude whether the tests pass, have
-it show evidence rather than assert success: the test output, the command it ran and what it
-returned[^evidence].
+Then run the tests yourself, and read their output. If you ask Claude whether the tests pass, ask
+it for evidence: the command it ran and its output. "All tests pass" on its own tells you very
+little[^evidence].
 
 **If the change is wrong.** Tell Claude what is wrong, or throw the change away. `git restore`
 restores files in the working tree from a restore source[^git-restore]: `git restore tip.py` puts
@@ -243,11 +244,11 @@ it changed, or refuse it.
 when you want to review changes in your editor or with `git diff` after the fact, rather than
 approving each edit as it happens[^accept-edits]. The review moves; it does not go away.
 
-**"I can always rewind."** Checkpoints (the copies Claude saves before each edit, which `Esc` twice rewinds to) track only the changes made through Claude's file editing
-tools; changes made by shell commands are not captured, and checkpoints are not a replacement for
+**"I can always rewind."** Checkpoints (the restore points Claude Code saves at each prompt you send[^cp-prompt], which `Esc` twice rewinds to) track only the changes made through Claude's file editing
+tools; changes made by shell commands are not restored, and checkpoints are not a replacement for
 git[^not-git]. Commit before a session, and you can always get back to that point.
 
-**"A review tool replaces my review."** Claude Code has a `/code-review` command that reviews the current diff for bugs in a fresh subagent, a second Claude that works on its own[^code-review]. It is useful, and it also relies on a model: it can miss things. It does not know what you meant to ask for. You do.
+**"A review tool replaces my review."** Claude Code has a `/code-review` command that reviews the diff in a fresh subagent, a second Claude that never saw your conversation[^code-review]. It is useful, and it also relies on a model: it can miss things. It does not know what you meant to ask for. You do.
 
 ## Your exercise
 
@@ -307,12 +308,13 @@ by line.
 [^hunks]: GNU diffutils manual, Detailed Description of Unified Format.
 [^hunk-header]: GNU diffutils manual, Detailed Description of Unified Format.
 [^plus-minus]: Git documentation, git-diff.
-[^root-cause]: Claude Code docs, Best practices for Claude Code.
+[^root-cause]: PEP 20, The Zen of Python.
 [^evidence]: Claude Code docs, Best practices for Claude Code.
 [^git-restore]: Git documentation, git-restore.
 [^difflib]: Python documentation, difflib.
 [^accept-edits]: Claude Code docs, Choose a permission mode.
 [^not-git]: Claude Code docs, Best practices for Claude Code.
+[^cp-prompt]: Claude Code docs, Checkpointing.
 [^code-review]: Claude Code docs, Best practices for Claude Code.
 [^git-add]: Git documentation, git-add.
 [^skip]: Python documentation, unittest.
