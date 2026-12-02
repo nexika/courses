@@ -49,7 +49,7 @@
 3) يشغّل كودك الأداة بهذه المُدخلات.
 4) ترسل طلبًا جديدًا: المحادثة كلها حتى الآن، وإجابة Claude جولةً للمساعد `assistant`، وجولة للمستخدم
    `user` فيها كتلة `tool_result`. قيمة `tool_use_id` فيها هي `id` الاستدعاء الذي تجيب عنه، و`content`
-   فيها هو النتيجة[^hc-result].
+   فيها هو النتيجة[^hc-result][^hc-result-fields].
 5) يقرأ Claude النتيجة ويكتب إجابته[^hc-continue].
 
 الخطوات من الثانية إلى الرابعة تشكّل **دورة** واحدة: إجابة تطلب أدوات، مع النتائج التي يعيدها كودك.
@@ -61,7 +61,9 @@
 
 **حلقة الأدوات** تكرّر ذلك. ما دام سبب التوقف `tool_use`، شغّل الأدوات وتابع المحادثة. وأي سبب توقف آخر
 ينهي الحلقة: فإما أن Claude أجاب، وإما أنه توقف لسبب يجب أن يعالجه كودك[^hw-loop]. وكل دورة تكلّف طلبًا جديدًا،
-وكل طلب يرسل التاريخ كله من جديد[^stateless]، فضع حدًا لعدد الدورات.
+وكل طلب يرسل سجل المحادثة كله من جديد افتراضيًا[^stateless]، فضع حدًا لعدد الدورات. وهناك ميزة تجريبية (beta)
+اسمها message threads تستطيع أن تحفظ المحادثة، فلا يرسل كل طلب لاحق إلا الرسائل الجديدة[^threads]. أما في
+هذا المقرر، فنرسل سجل المحادثة كله دائمًا.
 
 للأدوات كلفة بالرموز (tokens). تُحسب تعريفات الأدوات رموزًا للإدخال[^ov-price]، وتضيف الواجهة موجّه نظام
 (system prompt) يفعّل استخدام الأدوات[^ov-enables]: 286 رمزًا على Claude Opus 5.5[^ov-prompt].
@@ -156,7 +158,7 @@ print("stop_reason:", response.stop_reason)
 print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
-تستطيع حزمة SDK أيضًا أن تشغّل هذه الحلقة عنك، عبر Tool Runner فيها[^hc-runner]. اكتب الحلقة بيدك
+تستطيع حزمة SDK أيضًا أن تشغّل هذه الحلقة عنك، عبر tool runner (مشغّل الأدوات) فيها[^hc-runner]. اكتب الحلقة بيدك
 أولًا، كي تعرف ما الذي تفعله.
 
 ## أخطاء شائعة
@@ -166,7 +168,7 @@ print("".join(block.text for block in response.content if block.type == "text"))
 - **وصف من سطر واحد.** الوصف هو أهم ما لدى Claude ليختار الأداة ويملأ مُدخلاتها[^dt-desc]. قل ما تفعله
   الأداة، ومتى تُستخدم، وما الذي لا تعيده.
 - **نسيان جولة `assistant`.** يجب أن يحمل الطلب التالي إجابة Claude، بكتل `tool_use` فيها، قبل نتائجك.
-  فالواجهة عديمة الحالة (stateless): لا تتذكر الاستدعاء[^stateless].
+  فالواجهة عديمة الحالة (stateless) افتراضيًا: لا تتذكر الاستدعاء[^stateless].
 - **نص قبل النتائج.** في جولة النتائج، تأتي كتل `tool_result` أولًا. والنص قبلها يجعل الطلب يفشل بخطأ[^hc-400].
 - **الإجابة عن الاستدعاء الأول وحده.** قد تحمل الإجابة عدة كتل `tool_use`[^hc-block]. أرسل نتيجة لكل
   واحدة، مربوطة بقيمة `tool_use_id`.
@@ -226,6 +228,7 @@ python3 -m unittest discover -s ../tests
 [^hc-block]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-comment]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^hc-result]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
+[^hc-result-fields]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-continue]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-roles]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-order]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
@@ -235,6 +238,7 @@ python3 -m unittest discover -s ../tests
 [^ov-enables]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-runner]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^stateless]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
+[^threads]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
 [^ov-guess]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-untrusted]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-forced]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>

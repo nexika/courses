@@ -83,7 +83,7 @@ Ici, le client demande ses outils au serveur d'une boutique, et le serveur répo
 ]}}
 ```
 
-Un outil a un `name`, une `description` et un `inputSchema`, un JSON Schema pour son entrée[^spec-tool]. Il
+Un outil a un `name` et un `inputSchema`, un JSON Schema pour son entrée, et peut aussi avoir une `description`[^spec-tool]. Il
 ressemble aux définitions d'outils que vous avez écrites, à une orthographe près : l'API Claude appelle le
 schéma `input_schema`[^dt-fields]. Pour exécuter l'outil, le client envoie `tools/call` avec le nom de
 l'outil `name` et ses `arguments`[^spec-call]. Le résultat contient une liste `content`, qui peut mêler
@@ -185,7 +185,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.
@@ -204,6 +204,10 @@ La sortie montre chaque message. Claude voit un seul outil, `shop__lookup_order`
 message JSON-RPC. Remplacez le numéro de commande dans `use` par `A-999` et relancez : le serveur répond
 avec `isError` à true, et le `tool_result` reçoit `is_error`. Cette démo appelle aussi l'outil sans demander à personne : un
 vrai hôte doit d'abord obtenir l'accord de l'utilisateur[^spec-consent].
+
+Quand un serveur ne donne pas de description, cet hôte en envoie une vide. Claude n'a alors que le nom et
+le schéma pour choisir l'outil, et il le choisira moins bien : la description est de loin le facteur le plus
+important pour qu'un outil marche bien[^dt-desc] (voir « Donner un outil à Claude »).
 
 Un vrai serveur est un programme à part, et un vrai hôte lui parle par un transport. La leçon « Connecter
 un serveur MCP » en connecte un à Claude Code.
@@ -301,6 +305,7 @@ tableau des outils, ressources et prompts.
 [^hc-is-error]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^spec-safety]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
 [^spec-consent]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
+[^dt-desc]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^spec-input]: MCP specification: Tools, <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^jsonrpc-codes]: JSON-RPC 2.0 Specification, <https://www.jsonrpc.org/specification>
 [^hc-follow]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>

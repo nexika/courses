@@ -57,18 +57,18 @@ visual tokens[^v-tiers]. Claude Opus 5.5, the model this course uses, is one of 
 these limits apply to it[^v-tiers].
 On that model, a 1920 × 1080 image costs 2691 visual tokens, without being resized[^v-table-hd]. Send an image only as large as the task needs.
 
-A PDF page costs tokens twice. Each page's text typically uses 1,500 to 3,000 tokens, and each page's image is
-counted like any other image[^p-cost]. Dense PDFs, with small fonts, complex tables or heavy graphics, can
+A PDF page costs tokens twice. Each page's text typically uses 1,500 to 3,000 tokens, and each page's image uses
+at most 1,568 visual tokens, on every model[^p-cost]. Dense PDFs, with small fonts, complex tables or heavy graphics, can
 fill the context window before the page limit[^p-dense].
 
 The main limits on the Claude API. Claude is also offered through other cloud services, such as Amazon
 Bedrock and Google Cloud, and some limits are lower there[^v-size]:
 
-- An image may be at most 8000 × 8000 pixels[^v-dims] (or, to be safe on every service, 2000 × 2000
+- An image may be at most 8000 × 8000 pixels[^v-dims] (or, to be safe on every service, 3000 × 3000
   when a request holds more than 20 images[^v-many]), and at most 10 MB once encoded in `base64`[^v-size].
 - A request may hold up to 600 images, or 100 on models with a 200k-token context window[^v-count].
 - A PDF request may hold up to 600 pages, or 100 when the context window is under 1M tokens; the whole
-  request may be at most 32 MB on the Claude API (other services differ), and the PDF may not have a password or be encrypted[^p-limits].
+  request may be at most 128 MB on the Claude API (other services differ), and the PDF may not have a password or be encrypted[^p-limits].
 
 **Check what Claude extracts**
 

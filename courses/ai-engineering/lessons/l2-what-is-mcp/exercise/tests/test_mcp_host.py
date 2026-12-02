@@ -41,6 +41,12 @@ class ClaudeTools(unittest.TestCase):
         self.assertEqual(first["input_schema"], LISTING["result"]["tools"][0]["inputSchema"])
         self.assertNotIn("inputSchema", first)
 
+    def test_a_tool_without_a_description_gets_an_empty_one(self):
+        listing = {"jsonrpc": "2.0", "id": 1, "result": {"tools": [
+            {"name": "ping", "inputSchema": {"type": "object"}}]}}
+        tools, _ = claude_tools("shop", listing)
+        self.assertEqual(tools[0]["description"], "")
+
     def test_names_the_api_refuses_are_made_safe(self):
         tools, routes = claude_tools("shop", LISTING)
         self.assertEqual(tools[1]["name"], "shop__stock_count")
