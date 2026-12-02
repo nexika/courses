@@ -63,7 +63,7 @@ press `Shift+Tab` at any time to switch the permission mode of the session you a
 
 ## Try it
 
-You need a Claude account to use Claude Code: a Claude subscription (Pro, Max, Team, or Enterprise),
+You need a Claude account to use Claude Code: a Claude subscription (Pro, Max, Ultra, Team, or Enterprise),
 a Claude Console account (API access with pre-paid credits)[^console], or access through a supported cloud provider[^account]. These are paid
 services; check the price before you sign up.
 
@@ -192,10 +192,10 @@ permission prompts and rules decide what runs.
 where a classifier decides instead of you[^auto-default]. Start with
 `claude --permission-mode manual`, or switch with `Shift+Tab`, when you want to review each action.
 
-**"Once it has started, I cannot stop it."** Press `Esc` to stop Claude immediately[^esc]. Before
-Claude edits a file, it saves a copy of the current contents; press `Esc` twice to rewind to an
+**"Once it has started, I cannot stop it."** Press `Esc` to stop Claude immediately[^esc]. Claude
+Code keeps a snapshot of the files Claude edits; press `Esc` twice to rewind to an
 earlier state, or ask Claude to undo[^rewind]. Rewind does not cover everything: it does not track
-files changed by Bash commands[^bash-untracked]. Commit your work, so git can always bring it back.
+a file that only Bash commands changed[^bash-untracked]. Commit your work, so git can always bring it back.
 
 ## Your exercise
 

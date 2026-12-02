@@ -11,9 +11,11 @@
 في الدرسين الأولين وافقت على الإجراءات واحدًا واحدًا، وقرأت الفروق التي تركتها. هذا الدرس يرتّبها
 خطواتٍ لتغيير كامل واحد.
 
-ترك Claude يقفز مباشرة إلى كتابة الكود قد ينتج كودًا يحلّ المشكلة الخطأ[^wrong-problem]. ويعطي دليل
-Anthropic العلاج: افصل البحث والتخطيط عن التنفيذ[^separate]. وسير العمل الذي يوصي به أربع
-مراحل[^phases]: **الاستكشاف**، ثم **التخطيط**، ثم **التنفيذ**، ثم **الإيداع**.
+حين لا تسير الجلسة كما توقّعت، فمن الأسباب المعتادة أن Claude بنى شيئًا غير الذي كان في ذهنك[^wrong-problem].
+وللتغييرات التي تريد مراجعتها قبل أن تصل إلى القرص، تقول وثائق Anthropic: انتقل إلى وضع التخطيط؛ فيقرأ
+Claude الملفات ويقترح خطة، ولا يجري أي تعديل حتى توافق[^separate]. ويعمل Claude نفسه على ثلاث مراحل:
+جمع السياق، ثم تنفيذ الإجراء، ثم التحقق من النتائج[^phases]. ويضع هذا الدرس حولها أربع خطوات تقوم
+بها أنت: **الاستكشاف**، ثم **التخطيط**، ثم **التنفيذ**، ثم **الإيداع**.
 
 **وضع التخطيط.** يطلب وضع التخطيط من Claude أن يبحث ويقترح تغييرات دون أن يجريها. يقرأ Claude الملفات،
 ويشغّل أوامر الطرفية ليستكشف، ويكتب خطة، لكنه لا يعدّل الكود المصدري[^plan-mode]. تدخله بالضغط على
@@ -29,8 +31,8 @@ Anthropic العلاج: افصل البحث والتخطيط عن التنفيذ
 `Ctrl+G` لتفتح الخطة في محرّر النصوص وتعدّلها بنفسك قبل أن يتابع Claude[^ctrl-g].
 
 **وسيلة تحقق يستطيع Claude تشغيلها.** قبل أن ينفّذ Claude أي شيء، أعطه طريقة يعرف بها متى ينتهي:
-مثل الاختبارات[^check]. ومثال الدليل يقولها صراحة: اكتب اختبارًا فاشلًا يُظهر
-المشكلة، ثم أصلحها[^failing-test]. والاختبار الفاشل اختبارٌ يصف ما تريده ويفشل اليوم، لأن الكود لا يفعله
+مثل الاختبارات[^check]. ومثال الدليل لخلل في تسجيل الدخول يقولها صراحة: اكتب اختبارًا فاشلًا يُظهر
+الخلل، ثم أصلحه[^failing-test]. والاختبار الفاشل اختبارٌ يصف ما تريده ويفشل اليوم، لأن الكود لا يفعله
 بعد.
 
 **تغيير واحد، إيداع واحد.** الإيداع يسجّل المحتوى الحالي للفهرس (index) مع رسالة تصف
@@ -48,10 +50,11 @@ Anthropic العلاج: افصل البحث والتخطيط عن التنفيذ
 - **أودِع**: اطلب من Claude أن يودِع برسالة وصفية[^commit-step]، واقرأ أمر `git commit` في طلب الإذن،
   ثم وافق عليه.
 
-**متى لا تخطّط.** وضع التخطيط مفيد، لكن له كلفة[^overhead]. إن استطعت وصف الفروق بجملة واحدة، فتخطَّ
-الخطة[^one-sentence]. والتغيير السابق بهذا الصغر: نخطّط له هنا للتدرّب على الخطوات فقط. يكون التخطيط
-أنفع حين لا تكون متأكدًا من الطريقة، أو حين يمسّ التغيير عدة ملفات، أو حين لا تعرف الكود
-جيدًا[^planning-useful].
+**متى لا تخطّط.** يضيف وضع التخطيط خطوة قبل أي تعديل: يستكشف Claude ويكتب خطة، وتراجعها أنت. وتذكر
+الوثائق أنه الأنسب لاستكشاف قاعدة الكود قبل تغييرها[^overhead]، وأن `/plan` طريقة الدخول إلى وضع
+التخطيط قبل تغيير كبير[^one-sentence]. وتقول نصائحها للمستخدمين الجدد: ابدأ في وضع التخطيط لكل ما يمسّ
+عدة ملفات[^planning-useful]. أما قاعدة هذا الدرس للجهة الأخرى: إن استطعت وصف الفروق بجملة واحدة، فيمكنك
+أن تتخطّى الخطة. والتغيير السابق بهذا الصغر: نخطّط له هنا للتدرّب على الخطوات فقط.
 
 ## جرّبها
 
@@ -145,11 +148,11 @@ commit this change with a descriptive message
 ## أخطاء شائعة
 
 **«وضع التخطيط يجعل التغيير آمنًا».** يمنع وضع التخطيط Claude من تعديل الكود المصدري ما دام
-يخطّط[^plan-mode]. لكن الخطة نفسها قد تكون خاطئة. اقرأها، وصحّح مسار Claude بمجرد أن تلاحظ أنه
-انحرف[^course-correct].
+يخطّط[^plan-mode]. لكن الخطة نفسها قد تكون خاطئة. اقرأها، وتدخّل بمجرد أن يتّجه Claude إلى ما
+لم تقصده[^course-correct].
 
-**«خطّط أولًا دائمًا».** للتخطيط كلفة[^overhead]. والتغيير الذي تصفه بجملة واحدة لا يحتاج
-إليه[^one-sentence].
+**«خطّط أولًا دائمًا».** يضيف التخطيط خطوة قبل أي تعديل، والوثائق تجعل وضع التخطيط للتغيير
+الكبير[^one-sentence]. والتغيير الذي تصفه بجملة واحدة يمكنك أن تتخطّى فيه الخطة.
 
 **«الموافقة على الخطة موافقة على كل تعديل».** ليس مع **Yes, manually approve edits**: فما زلت تراجع كل
 تعديل[^approve-manual]. أما خيار الموافقة الآخر، **Yes, and use auto mode**، فيبدأ الوضع التلقائي (auto)؛ وحيث لا يتاح هذا
@@ -211,10 +214,10 @@ python3 -m unittest discover -s ../tests
 أجب عن الأسئلة في `quiz.json`. إن وجدتها صعبة، فاقرأ الخطوات الخمس في «الفكرة» مرة أخرى.
 
 [^wrong-problem]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
-[^separate]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
-[^phases]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
+[^separate]: وثائق Claude Code، سير العمل الشائع (Common workflows).
+[^phases]: وثائق Claude Code، كيف يعمل Claude Code (How Claude Code works).
 [^plan-mode]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
-[^start-plan]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
+[^start-plan]: وثائق Claude Code، سير العمل الشائع (Common workflows).
 [^enter-plan]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
 [^approve-manual]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
 [^keep-planning]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
@@ -223,10 +226,10 @@ python3 -m unittest discover -s ../tests
 [^check]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
 [^failing-test]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
 [^git-commit]: وثائق Git، الأمر git-commit.
-[^commit-step]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
-[^overhead]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
-[^one-sentence]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
-[^planning-useful]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
+[^commit-step]: وثائق Claude Code، البدء السريع (Quickstart).
+[^overhead]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
+[^one-sentence]: وثائق Claude Code، الأوامر (Commands).
+[^planning-useful]: وثائق Claude Code، حزمة التواصل (Communications kit).
 [^course-correct]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
 [^approve-auto]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
 [^auto-edits]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).

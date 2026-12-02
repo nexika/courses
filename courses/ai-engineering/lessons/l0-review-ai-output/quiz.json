@@ -144,9 +144,9 @@
    ],
    "answer": 1,
    "explain": {
-    "en": "A sentence is not a test run. The guide asks Claude to show evidence, such as the test output and the command it ran. Running the tests yourself is the surest check. Repeating the sentence adds no evidence, and committing first skips the check.",
-    "ar": "الجملة ليست تشغيلًا للاختبارات. يطلب الدليل من Claude أن يقدّم برهانًا، مثل مخرجات الاختبارات والأمر الذي شغّله. وتشغيل الاختبارات بنفسك أضمن تحقق. أما تكرار الجملة فلا يضيف برهانًا، والإيداع أولًا يتخطّى التحقق.",
-    "fr": "Une phrase n'est pas une exécution des tests. Le guide demande à Claude de montrer des preuves, comme la sortie des tests et la commande lancée. Lancer les tests vous-même reste la vérification la plus sûre. Répéter la phrase n'ajoute aucune preuve, et faire le commit d'abord saute la vérification."
+    "en": "A sentence is not a test run. The guide asks Claude to show evidence, such as the command it ran and its output. Running the tests yourself is the surest check. Repeating the sentence adds no evidence, and committing first skips the check.",
+    "ar": "الجملة ليست تشغيلًا للاختبارات. يطلب الدليل من Claude أن يقدّم برهانًا، مثل الأمر الذي شغّله ومخرجاته. وتشغيل الاختبارات بنفسك أضمن تحقق. أما تكرار الجملة فلا يضيف برهانًا، والإيداع أولًا يتخطّى التحقق.",
+    "fr": "Une phrase n'est pas une exécution des tests. Le guide demande à Claude de montrer des preuves, comme la commande lancée et sa sortie. Lancer les tests vous-même reste la vérification la plus sûre. Répéter la phrase n'ajoute aucune preuve, et faire le commit d'abord saute la vérification."
    }
   },
   {

@@ -61,7 +61,7 @@ add a function that splits the bill between people
 
 ## جرّبها
 
-تحتاج إلى حساب لدى Claude لتستخدم Claude Code: اشتراك Claude (Pro أو Max أو Team أو Enterprise)، أو
+تحتاج إلى حساب لدى Claude لتستخدم Claude Code: اشتراك Claude (Pro أو Max أو Ultra أو Team أو Enterprise)، أو
 حساب Claude Console (وصول إلى الواجهة البرمجية API برصيد مدفوع مسبقًا)[^console]، أو وصول عبر مزوّد سحابي مدعوم[^account]. هذه خدمات مدفوعة، فاطّلع على السعر قبل
 أن تشترك.
 
@@ -186,9 +186,9 @@ run tip.py
 حيث يقرّر المصنِّف بدلًا منك[^auto-default]. ابدأ بالأمر `claude --permission-mode manual`، أو بدّل
 الوضع بـ `Shift+Tab`، حين تريد أن تراجع كل إجراء.
 
-**«إذا بدأ فلا أستطيع إيقافه».** اضغط `Esc` لتوقف Claude فورًا[^esc]. وقبل أن يعدّل Claude ملفًا،
-يحفظ نسخة من محتواه الحالي؛ اضغط `Esc` مرتين لترجع إلى حالة سابقة، أو اطلب من Claude أن يتراجع[^rewind].
-لكن الترجيع لا يغطّي كل شيء: فهو لا يتتبّع الملفات التي غيّرتها أوامر Bash[^bash-untracked]. أودِع
+**«إذا بدأ فلا أستطيع إيقافه».** اضغط `Esc` لتوقف Claude فورًا[^esc]. ويحتفظ Claude Code بنسخة
+من الملفات التي يعدّلها Claude؛ اضغط `Esc` مرتين لترجع إلى حالة سابقة، أو اطلب من Claude أن يتراجع[^rewind].
+لكن الترجيع لا يغطّي كل شيء: فهو لا يتتبّع ملفًا لم تغيّره إلا أوامر Bash[^bash-untracked]. أودِع
 عملك، ليستطيع git دائمًا أن يعيده.
 
 ## تمرينك

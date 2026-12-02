@@ -13,9 +13,12 @@
 Dans les deux premières leçons, vous avez approuvé les actions une par une et lu le *diff* qu'elles
 laissaient. Cette leçon met ces gestes dans l'ordre, pour une modification complète.
 
-Laisser Claude se lancer directement dans le code peut produire du code qui résout le mauvais
-problème[^wrong-problem]. Le guide d'Anthropic donne le remède : séparer la recherche et la
-planification de l'implémentation[^separate]. Le déroulé qu'il recommande a quatre phases[^phases] :
+Quand une session ne se passe pas comme prévu, une raison habituelle est que Claude a construit
+autre chose que ce que vous aviez en tête[^wrong-problem]. Pour les modifications que vous voulez
+relire avant qu'elles n'atteignent le disque, la documentation d'Anthropic dit de passer en mode plan :
+Claude lit les fichiers et propose un plan, et ne modifie rien tant que vous n'avez pas
+approuvé[^separate]. Claude lui-même travaille en trois phases : rassembler le contexte, agir, puis
+vérifier les résultats[^phases]. Cette leçon place autour d'elles vos quatre étapes à vous :
 **explorer**, **planifier**, **implémenter**, **faire le commit**.
 
 **Le mode plan.** Le mode plan demande à Claude de chercher et de proposer des modifications sans les
@@ -36,8 +39,8 @@ aussi appuyer sur `Ctrl+G` pour ouvrir le plan dans votre éditeur de texte et l
 avant que Claude continue[^ctrl-g].
 
 **Une vérification que Claude peut lancer.** Avant que Claude implémente quoi que ce soit, donnez-lui
-un moyen de savoir quand il a fini : par exemple des tests[^check]. L'exemple du guide le dit sans détour : écrire un test qui échoue et reproduit le
-problème, puis corriger[^failing-test]. Un test qui échoue décrit ce que vous voulez, et échoue
+un moyen de savoir quand il a fini : par exemple des tests[^check]. L'exemple du guide, pour un bug de connexion, le dit sans détour : écrire un test qui échoue et
+reproduit le bug, puis le corriger[^failing-test]. Un test qui échoue décrit ce que vous voulez, et échoue
 aujourd'hui parce que le code ne le fait pas encore.
 
 **Une modification, un commit.** Un *commit* enregistre le contenu actuel de l'index avec un message
@@ -57,11 +60,14 @@ Voici la boucle entière sur un exemple. Vous voulez que `tip` refuse un pourcen
 - **Faire le commit** : demandez à Claude de faire le *commit* avec un message descriptif[^commit-step],
   lisez la commande `git commit` dans la demande de permission, puis approuvez-la.
 
-**Quand ne pas planifier.** Le mode plan est utile, mais il a un coût[^overhead]. Si vous pouvez
-décrire le *diff* en une phrase, sautez le plan[^one-sentence]. La modification ci-dessus est aussi
-petite que cela : on la planifie ici pour s'exercer aux étapes. Planifier sert surtout quand vous
-n'êtes pas sûr de l'approche, quand la modification touche plusieurs fichiers, ou quand vous
-connaissez mal le code[^planning-useful].
+**Quand ne pas planifier.** Le mode plan ajoute une étape avant toute modification : Claude explore
+et écrit un plan, et vous le relisez. La documentation le présente comme le mode le plus adapté pour
+explorer une base de code avant de la modifier[^overhead], et `/plan` comme le moyen de passer en mode
+plan avant une grosse modification[^one-sentence]. Ses conseils pour les nouveaux utilisateurs disent de
+commencer en mode plan pour tout ce qui touche plusieurs fichiers[^planning-useful]. La règle pratique
+de cette leçon, dans l'autre sens : si vous pouvez décrire le *diff* en une phrase, vous pouvez sauter
+le plan. La modification ci-dessus est aussi petite que cela : on la planifie ici pour s'exercer aux
+étapes.
 
 ## Essayez
 
@@ -159,11 +165,12 @@ changé. Lancez ensuite `git log --oneline` pour voir vos deux *commits* : le te
 ## Erreurs fréquentes
 
 **« Le mode plan rend la modification sûre. »** Le mode plan empêche Claude de modifier votre code
-source pendant qu'il planifie[^plan-mode]. Le plan lui-même peut être faux. Lisez-le, et corrigez
-Claude dès que vous voyez qu'il s'écarte de la route[^course-correct].
+source pendant qu'il planifie[^plan-mode]. Le plan lui-même peut être faux. Lisez-le, et intervenez
+dès que Claude part dans une direction que vous ne vouliez pas[^course-correct].
 
-**« Il faut toujours planifier d'abord. »** Planifier a un coût[^overhead]. Pour une modification qui
-tient en une phrase, sautez cette étape[^one-sentence].
+**« Il faut toujours planifier d'abord. »** Planifier ajoute une étape avant toute modification, et la
+documentation réserve le mode plan à une grosse modification[^one-sentence]. Pour une modification qui
+tient en une phrase, vous pouvez sauter cette étape.
 
 **« Approuver le plan, c'est approuver chaque modification. »** Pas avec
 **Yes, manually approve edits** : vous relisez encore chaque modification[^approve-manual]. L'autre option d'approbation, **Yes, and use auto mode**, lance le mode auto ; quand ce mode n'est
@@ -235,10 +242,10 @@ Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relis
 « L'idée ».
 
 [^wrong-problem]: Documentation de Claude Code, Best practices for Claude Code.
-[^separate]: Documentation de Claude Code, Best practices for Claude Code.
-[^phases]: Documentation de Claude Code, Best practices for Claude Code.
+[^separate]: Documentation de Claude Code, Common workflows.
+[^phases]: Documentation de Claude Code, How Claude Code works.
 [^plan-mode]: Documentation de Claude Code, Choose a permission mode.
-[^start-plan]: Documentation de Claude Code, Best practices for Claude Code.
+[^start-plan]: Documentation de Claude Code, Common workflows.
 [^enter-plan]: Documentation de Claude Code, Choose a permission mode.
 [^approve-manual]: Documentation de Claude Code, Choose a permission mode.
 [^keep-planning]: Documentation de Claude Code, Choose a permission mode.
@@ -247,10 +254,10 @@ Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relis
 [^check]: Documentation de Claude Code, Best practices for Claude Code.
 [^failing-test]: Documentation de Claude Code, Best practices for Claude Code.
 [^git-commit]: Documentation de Git, git-commit.
-[^commit-step]: Documentation de Claude Code, Best practices for Claude Code.
-[^overhead]: Documentation de Claude Code, Best practices for Claude Code.
-[^one-sentence]: Documentation de Claude Code, Best practices for Claude Code.
-[^planning-useful]: Documentation de Claude Code, Best practices for Claude Code.
+[^commit-step]: Documentation de Claude Code, Quickstart.
+[^overhead]: Documentation de Claude Code, Choose a permission mode.
+[^one-sentence]: Documentation de Claude Code, Commands.
+[^planning-useful]: Documentation de Claude Code, Communications kit.
 [^course-correct]: Documentation de Claude Code, Best practices for Claude Code.
 [^approve-auto]: Documentation de Claude Code, Choose a permission mode.
 [^auto-edits]: Documentation de Claude Code, Choose a permission mode.

@@ -13,10 +13,11 @@ Dans la leçon précédente, vous avez approuvé ou refusé chaque action. Cette
 résultat : la modification que Claude laisse dans vos fichiers.
 
 Claude s'arrête quand le travail a l'air terminé[^looks-done]. Avoir l'air terminé et être juste, ce
-n'est pas pareil. Le guide d'Anthropic décrit un échec fréquent : Claude produit une implémentation qui
-paraît plausible mais ne gère pas les cas limites[^trust-gap]. Un cas limite est une entrée
-inhabituelle, comme une addition partagée entre zéro personne. Le remède du guide est net : fournissez
-toujours un moyen de vérifier (tests, scripts, captures d'écran) ; si vous ne pouvez pas vérifier, ne le présentez pas comme terminé[^verify].
+n'est pas pareil. Le guide d'Anthropic prévient que Claude a tendance à lire une demande au plus juste et à construire
+la plus petite chose qui y répond : si vous voulez que les cas limites soient gérés, il faut le
+dire[^trust-gap]. Un cas limite est une entrée
+inhabituelle, comme une addition partagée entre zéro personne. Le remède du guide est net : donnez
+à Claude une vérification à lancer. Sans elle, « avoir l'air terminé » est tout ce dont il dispose, et c'est vous qui devenez la suite de tests[^verify].
 
 Avant d'accepter une modification, vous faites donc deux choses : lire le *diff*, et lancer les tests.
 
@@ -88,12 +89,12 @@ l'addition avec le pourboire fait 110.0. Une assertion (une ligne qui vérifie u
   vérification. Lisez-la.
 - **Les tests désactivés.** `@unittest.skip` au-dessus d'un test le fait sauter : il ne s'exécute
   plus[^skip].
-- **Les erreurs cachées au lieu d'être corrigées.** Le guide demande à Claude de traiter la cause
-  profonde, pas d'étouffer l'erreur[^root-cause]. Un nouveau `try` et `except` qui avale une erreur (l'attrape et continue comme si de rien n'était) mérite une question.
+- **Les erreurs cachées au lieu d'être corrigées.** Les principes de conception de Python disent que
+  les erreurs ne doivent jamais passer en silence, sauf si on les fait taire explicitement[^root-cause]. Un nouveau `try` et `except` qui avale une erreur (l'attrape et continue comme si de rien n'était) mérite une question.
 
 Lancez ensuite les tests vous-même et lisez leur sortie. Si vous demandez à Claude si les tests
-passent, faites-lui montrer des preuves plutôt qu'affirmer la réussite : la sortie des tests, la
-commande lancée et ce qu'elle a renvoyé[^evidence].
+passent, demandez-lui des preuves : la commande lancée et sa
+sortie. « Tous les tests passent », à lui seul, ne vous dit pas grand-chose[^evidence].
 
 **Si la modification est fausse.** Dites à Claude ce qui ne va pas, ou jetez la modification.
 `git restore` restaure des fichiers de l'arbre de travail à partir d'une source[^git-restore] :
@@ -255,10 +256,10 @@ déplace ; elle ne disparaît pas.
 
 **« Je pourrai toujours revenir en arrière. »** Les points de restauration (*checkpoints*), ces copies que Claude garde avant chaque modification et auxquelles `Esc` deux fois vous ramène, ne suivent
 que les changements faits avec les outils d'édition de fichiers de Claude ; les changements faits par
-des commandes shell ne sont pas capturés, et ils ne remplacent pas git[^not-git]. Faites un *commit*
+des commandes shell ne sont pas restaurés, et ils ne remplacent pas git[^not-git]. Faites un *commit*
 avant la session : vous pourrez toujours revenir à ce point.
 
-**« Un outil de revue remplace ma revue. »** Claude Code a une commande `/code-review` qui relit le *diff* en cours pour y chercher des erreurs, dans un sous-agent (*subagent*) neuf, c'est-à-dire une seconde instance de Claude qui travaille seule[^code-review]. Elle est utile, et elle repose elle aussi sur un modèle : elle peut rater des choses. Elle ne sait pas ce que vous vouliez demander. Vous, si.
+**« Un outil de revue remplace ma revue. »** Claude Code a une commande `/code-review` qui relit le *diff* dans un sous-agent (*subagent*) neuf, c'est-à-dire une seconde instance de Claude qui n'a jamais vu votre conversation[^code-review]. Elle est utile, et elle repose elle aussi sur un modèle : elle peut rater des choses. Elle ne sait pas ce que vous vouliez demander. Vous, si.
 
 ## Votre exercice
 
@@ -321,7 +322,7 @@ Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relis
 [^hunks]: Manuel de GNU diffutils, Detailed Description of Unified Format.
 [^hunk-header]: Manuel de GNU diffutils, Detailed Description of Unified Format.
 [^plus-minus]: Documentation de Git, git-diff.
-[^root-cause]: Documentation de Claude Code, Best practices for Claude Code.
+[^root-cause]: PEP 20, The Zen of Python.
 [^evidence]: Documentation de Claude Code, Best practices for Claude Code.
 [^git-restore]: Documentation de Git, git-restore.
 [^difflib]: Documentation de Python, difflib.
