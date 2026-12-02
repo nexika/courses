@@ -6,7 +6,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Without structured outputs, Claude can generate malformed JSON responses or invalid tool inputs that break your applications.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-data": {
@@ -14,7 +14,7 @@
    "title": "What is a schema? (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "You may have noticed that the JSON Schema itself is written in JSON. It is data itself, not a computer program.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-required": {
@@ -22,7 +22,7 @@
    "title": "object (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "By default, the properties defined by the properties keyword are not required.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-additional": {
@@ -30,7 +30,7 @@
    "title": "object (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "By default any additional properties are allowed. The value of the additionalProperties keyword is a schema that will be used to validate any properties in the instance that are not matched by properties or patternProperties. Setting the additionalProperties schema to false means no additional properties will be allowed.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-intro": {
@@ -38,7 +38,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Structured outputs constrain Claude's responses to follow a specific schema, ensuring valid, parseable output for downstream processing.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-send": {
@@ -46,7 +46,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "The request carries the schema in output_config.format with type: \"json_schema\".",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": true
   },
   "so-read": {
@@ -54,7 +54,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Claude returns valid JSON that matches your schema in the response's text content block.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-grammar": {
@@ -62,7 +62,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Structured outputs work by compiling your JSON schemas into a grammar that constrains Claude's output.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-supported": {
@@ -70,15 +70,15 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "required and additionalProperties (must be set to false for objects)",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": true
   },
   "so-unsupported": {
    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
    "title": "Structured outputs",
    "kind": "doc",
-   "quote": "Numerical constraints (such as minimum, maximum, multipleOf) String constraints (minLength, maxLength) Array constraints beyond minItems of 0 or 1 additionalProperties set to anything other than false If you use an unsupported feature, you'll receive a 400 error with details.",
-   "retrieved": "2026-10-09",
+   "quote": "Numerical constraints (such as minimum, maximum, multipleOf) String constraints (minLength, maxLength) Array constraints beyond minItems of 0 or 1 additionalProperties set to anything other than false (see Objects with arbitrary keys) If you use an unsupported feature, you'll receive a 400 error with details.",
+   "retrieved": "2026-12-01",
    "volatile": true
   },
   "so-sdk": {
@@ -86,15 +86,15 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Claude receives a simplified schema, but a helper that validates responses still enforces every constraint in your code.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": true
   },
   "so-refusal": {
    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
    "title": "Structured outputs",
    "kind": "doc",
-   "quote": "The output may not match your schema because the refusal message takes precedence over schema constraints",
-   "retrieved": "2026-10-09",
+   "quote": "The output might not match your schema because the refusal message takes precedence over schema constraints",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "stop-refusal": {
@@ -102,23 +102,23 @@
    "title": "Stop reasons and fallback",
    "kind": "doc",
    "quote": "Claude declined to generate a response. Safety classifiers return this stop reason as a normal HTTP 200 response, not an error.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "refusal-fallback": {
    "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
    "title": "Stop reasons and fallback",
    "kind": "doc",
-   "quote": "A refused request on Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, or Claude Haiku 5.5 can usually be served by retrying on another Claude model.",
-   "retrieved": "2026-10-09",
+   "quote": "You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5.",
+   "retrieved": "2026-12-01",
    "volatile": true
   },
   "so-max": {
    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
    "title": "Structured outputs",
    "kind": "doc",
-   "quote": "The output may be incomplete and not match your schema Retry with a higher max_tokens value to get the complete structured output",
-   "retrieved": "2026-10-09",
+   "quote": "The output might be incomplete and not match your schema. Retry with a higher max_tokens value to get the complete structured output",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-enum": {
@@ -126,7 +126,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Compare enum values case-insensitively, and avoid enum values that differ only in capitalization.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-cost": {
@@ -134,7 +134,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "When using structured outputs, Claude automatically receives an additional system prompt explaining the expected output format. This means: Your input token count is slightly higher",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-raw": {
@@ -142,7 +142,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "To use a JSON schema from a file, an OpenAPI spec, or code that builds it at runtime, pass it in output_config.format.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "py-bool": {
@@ -150,15 +150,15 @@
    "title": "Built-in Types (Python documentation)",
    "kind": "doc",
    "quote": "In addition, Booleans are a subtype of integers.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-reasoning": {
    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
    "title": "Structured outputs",
    "kind": "doc",
-   "quote": "A property that asks for the model's thinking or step-by-step reasoning may lead to a reasoning_extraction refusal. Ask for a short explanation instead.",
-   "retrieved": "2026-10-09",
+   "quote": "A property that asks for the model's thinking or step-by-step reasoning might lead to a reasoning_extraction refusal. Ask for a short explanation instead.",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-enum-case": {
@@ -166,7 +166,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Structured outputs don't guarantee the capitalization of string enum and const values",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-types": {
@@ -174,7 +174,7 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "All basic types: object, array, string, integer, number, boolean, null",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-enum": {
@@ -182,7 +182,7 @@
    "title": "Enumerated values (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "The enum keyword is used to restrict a value to a fixed set of values.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-range": {
@@ -190,7 +190,7 @@
    "title": "Numeric types (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "Ranges of numbers are specified using a combination of the minimum and maximum keywords",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-integer": {
@@ -198,7 +198,7 @@
    "title": "Numeric types (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "The integer type is used for integral numbers.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-number": {
@@ -206,7 +206,7 @@
    "title": "Numeric types (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "The number type is used for any numeric type, either integers or floating point numbers.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "js-python": {
@@ -214,7 +214,7 @@
    "title": "Type-specific keywords (Understanding JSON Schema)",
    "kind": "spec",
    "quote": "object dict array list boolean bool null None",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
    "volatile": false
   },
   "so-sdk-most": {
@@ -222,7 +222,31 @@
    "title": "Structured outputs",
    "kind": "doc",
    "quote": "Most SDK helpers transform schemas that use unsupported features.",
-   "retrieved": "2026-10-09",
+   "retrieved": "2026-12-01",
+   "volatile": false
+  },
+  "refusal-reasoning": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+   "title": "Stop reasons and fallback",
+   "kind": "doc",
+   "quote": "A reasoning_extraction refusal is an exception: change the prompt instead of retrying on another model",
+   "retrieved": "2026-12-01",
+   "volatile": false
+  },
+  "refusal-category": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "title": "Refusals and fallback",
+   "kind": "doc",
+   "quote": "Its stop_details.category names the policy area",
+   "retrieved": "2026-12-01",
+   "volatile": false
+  },
+  "refusal-category-null": {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "title": "Refusals and fallback",
+   "kind": "doc",
+   "quote": "The stop_details object is always present on a refusal, but its category and explanation fields can be null",
+   "retrieved": "2026-12-01",
    "volatile": false
   }
  }

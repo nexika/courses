@@ -134,7 +134,11 @@ Four questions help.
   `claude -p` runs (Claude Code started from a script, with no one to answer a prompt), Agent SDK sessions
   (programs built on Anthropic's Agent SDK, a later level of this course) and cloud sessions (Claude Code
   running on a remote machine), Claude Code loads the project's servers without asking[^cc-noprompt]:
-  read a project's `.mcp.json` before you run Claude Code on it unattended.
+  read a project's `.mcp.json` before you run Claude Code on it unattended. The exception is threads
+  inside a claude.ai Project, a feature where one conversation starts a thread for each task, and each
+  thread is a cloud session unless you let it run on your computer[^cp-threads]. A cloud thread in a
+  Project does not load the repository's `.mcp.json` servers at all[^cp-nomcp]; a thread on your
+  computer works with the MCP servers on that machine[^cp-local].
 
 **Using a server's tools**
 
@@ -254,7 +258,7 @@ read the file with its own tools instead. When you are done, remove the server w
 - **Giving a server more than it needs.** One folder, a read-only user, only the tools you
   use. A read-only database user, for example, cannot change data[^cc-readonly]. Deny the tools you do not want with permission rules[^perm-mcp].
 - **"Claude Code always asks before loading a project's servers."** Not in `claude -p` runs, Agent SDK
-  sessions or cloud sessions[^cc-noprompt], and not once you trust a folder whose committed settings approve
+  sessions or cloud sessions[^cc-noprompt] (cloud threads in a claude.ai Project do not load them at all[^cp-nomcp]), and not once you trust a folder whose committed settings approve
   them[^cc-trust].
 
 ## Your exercise
@@ -326,6 +330,9 @@ again.
 [^cc-approve]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^cc-clone]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^cc-noprompt]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
+[^cp-threads]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
+[^cp-nomcp]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
+[^cp-local]: Let Claude coordinate ongoing work with Projects, <https://code.claude.com/docs/en/claude-projects>
 [^cc-nodash]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>
 [^perm-mcp]: Configure permissions, <https://code.claude.com/docs/en/permissions>
 [^cc-env-locations]: Connect Claude Code to tools via MCP, <https://code.claude.com/docs/en/mcp>

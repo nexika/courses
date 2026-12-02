@@ -51,7 +51,7 @@ Voici l'**échange d'outil**, pour la question `Where is order A-1042?` :
 3) Votre code exécute l'outil avec cette entrée.
 4) Vous envoyez une nouvelle requête : toute la conversation jusqu'ici, la réponse de Claude en tour
    `assistant`, et un tour `user` avec un bloc `tool_result`. Son `tool_use_id` est l'`id` de l'appel
-   auquel il répond, et son `content` est le résultat[^hc-result].
+   auquel il répond, et son `content` est le résultat[^hc-result][^hc-result-fields].
 5) Claude lit le résultat et écrit sa réponse[^hc-continue].
 
 Les étapes deux à quatre forment un **cycle** : une réponse qui demande des outils, plus les résultats que votre
@@ -65,8 +65,10 @@ blocs `tool_result` viennent en premier, avant tout texte[^hc-order].
 
 **La boucle d'outils** répète cet échange. Tant que la raison d'arrêt est `tool_use`, exécutez les outils
 et poursuivez la conversation. Toute autre raison d'arrêt termine la boucle : Claude a répondu, ou s'est
-arrêté pour une raison que votre code doit traiter[^hw-loop]. Chaque cycle coûte une nouvelle requête, et chaque
-requête renvoie tout l'historique[^stateless] : limitez donc le nombre de cycles.
+arrêté pour une raison que votre code doit traiter[^hw-loop]. Chaque cycle coûte une nouvelle requête, et par défaut chaque
+requête renvoie tout l'historique[^stateless] : limitez donc le nombre de cycles. Une fonction en bêta, les fils de messages
+(*message threads*), peut garder la conversation, pour que chaque requête suivante n'envoie que les
+nouveaux messages[^threads]. Ce cours envoie toujours tout l'historique.
 
 Les outils coûtent des tokens. Les définitions d'outils comptent comme tokens d'entrée[^ov-price], et
 l'API ajoute un prompt système qui active l'utilisation d'outils[^ov-enables] : 286 tokens sur Claude
@@ -163,7 +165,7 @@ print("stop_reason:", response.stop_reason)
 print("".join(block.text for block in response.content if block.type == "text"))
 ```
 
-Le SDK peut aussi faire tourner cette boucle pour vous, avec son Tool Runner[^hc-runner]. Écrivez d'abord
+Le SDK peut aussi faire tourner cette boucle pour vous, avec son tool runner[^hc-runner]. Écrivez d'abord
 la boucle à la main, pour savoir ce qu'elle fait.
 
 ## Erreurs fréquentes
@@ -173,7 +175,7 @@ la boucle à la main, pour savoir ce qu'elle fait.
 - **Une description d'une ligne.** La description est le principal appui de Claude pour choisir un outil
   et remplir son entrée[^dt-desc]. Dites ce que fait l'outil, quand l'utiliser, et ce qu'il ne renvoie pas.
 - **Oublier le tour `assistant`.** La requête suivante doit contenir la réponse de Claude, avec ses blocs
-  `tool_use`, avant vos résultats. L'API est sans état : elle ne se souvient pas de l'appel[^stateless].
+  `tool_use`, avant vos résultats. Par défaut, l'API est sans état : elle ne se souvient pas de l'appel[^stateless].
 - **Du texte avant les résultats.** Dans le tour des résultats, les blocs `tool_result` viennent en
   premier. Du texte avant eux fait échouer la requête avec une erreur[^hc-400].
 - **Ne répondre qu'au premier appel.** Une réponse peut contenir plusieurs blocs `tool_use`[^hc-block].
@@ -243,6 +245,7 @@ d'outil dans « L'idée ».
 [^hc-block]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-comment]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^hc-result]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
+[^hc-result-fields]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-continue]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-roles]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^hc-order]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
@@ -252,6 +255,7 @@ d'outil dans « L'idée ».
 [^ov-enables]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-runner]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^stateless]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
+[^threads]: Using the Messages API, <https://platform.claude.com/docs/en/build-with-claude/working-with-messages>
 [^ov-guess]: Tool use with Claude, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview>
 [^hc-untrusted]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^dt-forced]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>

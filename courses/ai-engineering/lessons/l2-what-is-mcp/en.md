@@ -77,7 +77,7 @@ Here the client asks a shop's server for its tools, and the server answers:
 ]}}
 ```
 
-A tool has a `name`, a `description` and an `inputSchema`, a JSON Schema for its input[^spec-tool]. It
+A tool has a `name` and an `inputSchema`, a JSON Schema for its input, and can also have a `description`[^spec-tool]. It
 looks like the tool definitions you wrote, with one difference in spelling: the Claude API calls the
 schema `input_schema`[^dt-fields]. To run the tool, the client sends `tools/call` with the tool's `name`
 and its `arguments`[^spec-call]. The result holds a `content` list, which can mix several items of
@@ -173,7 +173,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.
@@ -192,6 +192,10 @@ The output shows each message. Claude sees one tool, `shop__lookup_order`, and n
 message. Change the order number in `use` to `A-999` and run it again: the server answers with `isError`
 true, and the `tool_result` gets `is_error`. This demo also calls the tool without asking anyone: a real host
 must get the user's consent first[^spec-consent].
+
+When a server gives no description, this host sends an empty one. Claude then has only the name and the
+schema to choose the tool, so it will choose it less well: the description is by far the most important
+factor in how well a tool works[^dt-desc] (see "Give Claude a tool").
 
 A real server is a separate program, and a real host speaks to it through a transport. The lesson
 "Connect an MCP server" connects one to Claude Code.
@@ -283,6 +287,7 @@ tools, resources and prompts again.
 [^hc-is-error]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^spec-safety]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
 [^spec-consent]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
+[^dt-desc]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^spec-input]: MCP specification: Tools, <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^jsonrpc-codes]: JSON-RPC 2.0 Specification, <https://www.jsonrpc.org/specification>
 [^hc-follow]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>

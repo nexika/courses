@@ -75,7 +75,7 @@
 ]}}
 ```
 
-للأداة اسم `name` ووصف `description` و`inputSchema`، وهو مخطط JSON Schema لمُدخلاتها[^spec-tool]. إنها
+للأداة اسم `name` و`inputSchema`، وهو مخطط JSON Schema لمُدخلاتها، ويمكن أن يكون لها أيضًا وصف `description`[^spec-tool]. إنها
 تشبه تعريفات الأدوات التي كتبتها، مع فرق واحد في التهجئة: تسمّي Claude API المخطط
 `input_schema`[^dt-fields]. ولتشغيل الأداة، يرسل العميل `tools/call` مع اسم الأداة `name` ومعاملاتها
 `arguments`[^spec-call]. وتحمل النتيجة قائمة `content` قد تجمع عدة عناصر من أنواع
@@ -171,7 +171,7 @@ def send(method, params):
 # 1. The client asks the server which tools it has.
 listing = send("tools/list", {})
 # 2. The host turns them into tool definitions for the Claude API.
-tools = [{"name": "shop__" + tool["name"], "description": tool["description"],
+tools = [{"name": "shop__" + tool["name"], "description": tool.get("description", ""),
           "input_schema": tool["inputSchema"]} for tool in listing["result"]["tools"]]
 print("tools for Claude:", [tool["name"] for tool in tools])
 # 3. Claude asks for the tool. This sample tool_use block stands in for Claude's reply.
@@ -190,6 +190,9 @@ print("tool_result for Claude:", json.dumps(result))
 غيّر رقم الطلبية في `use` إلى `A-999` وشغّله من جديد: يجيب الخادم مع `isError` مضبوطة على true، وتحصل
 `tool_result` على `is_error`. ويستدعي هذا العرض الأداة دون أن يسأل أحدًا: أما المضيف الحقيقي فيجب أن يحصل
 على موافقة المستخدم أولًا[^spec-consent].
+
+إذا لم يعطِ الخادم وصفًا، يرسل هذا المضيف وصفًا فارغًا. عندها لا يملك Claude إلا الاسم والمخطط ليختار
+الأداة، فيختارها بدقة أقل: الوصف هو أهم عامل بفارق كبير في أداء الأداة[^dt-desc] (انظر درس "أعطِ Claude أداة").
 
 الخادم الحقيقي برنامج مستقل، والمضيف الحقيقي يكلّمه عبر ناقل. ودرس "اربط خادم MCP" يربط خادمًا حقيقيًا
 بـ Claude Code.
@@ -279,6 +282,7 @@ python3 -m unittest discover -s ../tests
 [^hc-is-error]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
 [^spec-safety]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
 [^spec-consent]: MCP specification, <https://modelcontextprotocol.io/specification/2026-07-28>
+[^dt-desc]: Define tools, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools>
 [^spec-input]: MCP specification: Tools, <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^jsonrpc-codes]: JSON-RPC 2.0 Specification, <https://www.jsonrpc.org/specification>
 [^hc-follow]: Handle tool calls, <https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls>
