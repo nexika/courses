@@ -244,7 +244,7 @@ it changed, or refuse it.
 when you want to review changes in your editor or with `git diff` after the fact, rather than
 approving each edit as it happens[^accept-edits]. The review moves; it does not go away.
 
-**"I can always rewind."** Checkpoints (the copies Claude saves before each edit, which `Esc` twice rewinds to) track only the changes made through Claude's file editing
+**"I can always rewind."** Checkpoints (the restore points Claude Code saves at each prompt you send[^cp-prompt], which `Esc` twice rewinds to) track only the changes made through Claude's file editing
 tools; changes made by shell commands are not restored, and checkpoints are not a replacement for
 git[^not-git]. Commit before a session, and you can always get back to that point.
 
@@ -314,6 +314,7 @@ by line.
 [^difflib]: Python documentation, difflib.
 [^accept-edits]: Claude Code docs, Choose a permission mode.
 [^not-git]: Claude Code docs, Best practices for Claude Code.
+[^cp-prompt]: Claude Code docs, Checkpointing.
 [^code-review]: Claude Code docs, Best practices for Claude Code.
 [^git-add]: Git documentation, git-add.
 [^skip]: Python documentation, unittest.

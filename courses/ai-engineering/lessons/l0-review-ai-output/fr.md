@@ -256,9 +256,9 @@ le mode `acceptEdits`, qui approuve les modifications de fichiers sans demander,
 après coup, plutôt que d'approuver chaque modification sur le moment[^accept-edits]. La revue se
 déplace ; elle ne disparaît pas.
 
-**« Je pourrai toujours revenir en arrière. »** Les points de restauration (*checkpoints*), ces copies que Claude garde avant chaque modification et auxquelles `Esc` deux fois vous ramène, ne suivent
+**« Je pourrai toujours revenir en arrière. »** Les points de restauration (*checkpoints*), ces points que Claude Code enregistre à chaque demande que vous envoyez[^cp-prompt] et auxquels `Esc` deux fois vous ramène, ne suivent
 que les changements faits avec les outils d'édition de fichiers de Claude ; les changements faits par
-des commandes shell ne sont pas restaurés, et ils ne remplacent pas git[^not-git]. Faites un *commit*
+des commandes shell ne sont pas restaurés, et les points de restauration ne remplacent pas git[^not-git]. Faites un *commit*
 avant la session : vous pourrez toujours revenir à ce point.
 
 **« Un outil de revue remplace ma revue. »** Claude Code a une commande `/code-review` qui relit le *diff* dans un sous-agent (*subagent*) neuf, c'est-à-dire une seconde instance de Claude qui n'a jamais vu votre conversation[^code-review]. Elle est utile, et elle repose elle aussi sur un modèle : elle peut rater des choses. Elle ne sait pas ce que vous vouliez demander. Vous, si.
@@ -330,6 +330,7 @@ Répondez aux questions de `quiz.json`. Si elles vous semblent difficiles, relis
 [^difflib]: Documentation de Python, difflib.
 [^accept-edits]: Documentation de Claude Code, Choose a permission mode.
 [^not-git]: Documentation de Claude Code, Best practices for Claude Code.
+[^cp-prompt]: Documentation de Claude Code, Checkpointing.
 [^code-review]: Documentation de Claude Code, Best practices for Claude Code.
 [^git-add]: Documentation de Git, git-add.
 [^skip]: Documentation de Python, unittest.

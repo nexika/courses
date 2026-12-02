@@ -62,6 +62,10 @@ above is that small: you plan it here to practise the steps.
 
 Use the `tip-calc` project from the first lesson. Start Claude Code in Manual mode, as before.
 
+First run `git status`. If `tip.py` still has the change from the first lesson, commit it on its own, or
+throw it away with `git restore tip.py`. Start each change from a clean folder, so the diff shows only
+that change.
+
 ### Write the check first
 
 Save this as `test_tip.py` next to `tip.py`:

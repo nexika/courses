@@ -240,7 +240,7 @@ OK (skipped=1)
 يراجع التغييرات في محرّره أو عبر `git diff` بعد حدوثها، بدل الموافقة على كل تعديل في
 لحظته[^accept-edits]. المراجعة تنتقل إلى وقت آخر، لكنها لا تختفي.
 
-**«أستطيع دائمًا أن أرجع».** النسخ التي يحفظها Claude قبل كل تعديل، ويعيدك إليها الضغط على `Esc` مرتين (وتسمّى نقاط الاستعادة، checkpoints)، لا تتتبّع إلا التغييرات التي تجري عبر أدوات
+**«أستطيع دائمًا أن أرجع».** نقاط الاستعادة التي يحفظها Claude Code عند كل طلب ترسله[^cp-prompt]، ويعيدك إليها الضغط على `Esc` مرتين (checkpoints)، لا تتتبّع إلا التغييرات التي تجري عبر أدوات
 تعديل الملفات لدى Claude؛ أما ما تغيّره أوامر الطرفية فلا تستعيده، وهي ليست بديلًا عن git[^not-git].
 أودِع قبل الجلسة، فتستطيع دائمًا أن تعود إلى تلك النقطة.
 
@@ -308,6 +308,7 @@ python3 -m unittest discover -s ../tests
 [^difflib]: وثائق Python، الوحدة difflib.
 [^accept-edits]: وثائق Claude Code، اختيار وضع الأذونات (Choose a permission mode).
 [^not-git]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
+[^cp-prompt]: وثائق Claude Code، نقاط الاستعادة (Checkpointing).
 [^code-review]: وثائق Claude Code، أفضل الممارسات (Best practices for Claude Code).
 [^git-add]: وثائق Git، الأمر git-add.
 [^skip]: وثائق Python، الوحدة unittest.

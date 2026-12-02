@@ -71,6 +71,10 @@ le plan. La modification ci-dessus est aussi petite que cela : on la planifie ic
 
 Reprenez le projet `tip-calc` de la première leçon. Lancez Claude Code en mode Manual, comme avant.
 
+Lancez d'abord `git status`. Si `tip.py` contient encore la modification de la première leçon, faites-en
+un *commit* à part, ou abandonnez-la avec `git restore tip.py`. Commencez chaque modification dans un
+dossier propre, pour que le *diff* ne montre que cette modification.
+
 ### Écrire d'abord la vérification
 
 Enregistrez ceci sous le nom `test_tip.py`, à côté de `tip.py` :

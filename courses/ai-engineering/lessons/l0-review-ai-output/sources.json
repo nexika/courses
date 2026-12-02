@@ -176,6 +176,14 @@
    "quote": "By default, if --staged is given, the contents are restored from HEAD, otherwise from the index.",
    "retrieved": "2026-12-02",
    "volatile": false
+  },
+  "cp-prompt": {
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "title": "Checkpointing",
+   "kind": "doc",
+   "quote": "Every prompt you send that starts a turn creates a new checkpoint",
+   "retrieved": "2026-12-02",
+   "volatile": true
   }
  }
 }
